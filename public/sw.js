@@ -1,0 +1,7 @@
+const CACHE='tymio-shell-v4';
+self.addEventListener('install',event=>{event.waitUntil(caches.open(CACHE).then(c=>c.addAll(['/offline.html','/tymio-logo.png'])).then(()=>self.skipWaiting()));});
+self.addEventListener('activate',event=>{event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));});
+self.addEventListener('fetch',event=>{if(event.request.mode==='navigate')event.respondWith(fetch(event.request).catch(()=>caches.match('/offline.html')));});
+function safeUrl(value){try{const u=new URL(value||'/',self.location.origin);return u.origin===self.location.origin?u.href:self.location.origin+'/';}catch{return self.location.origin+'/';}}
+self.addEventListener('notificationclick',event=>{event.notification.close();const url=safeUrl(event.notification.data?.url);event.waitUntil(self.clients.matchAll({type:'window'}).then(async windows=>{const w=windows.find(w=>new URL(w.url).origin===self.location.origin);if(w){await w.navigate(url);return w.focus();}return self.clients.openWindow(url);}));});
+self.addEventListener('push',event=>{let data={title:'Tymio',body:'Vous avez un rappel.',tag:'tymio-reminder',url:'/'};try{data={...data,...event.data.json()};}catch{}event.waitUntil(self.registration.showNotification(data.title,{body:data.body,tag:data.tag,icon:'/tymio-logo.png',badge:'/tymio-logo.png',data:{url:safeUrl(data.url)}}));});

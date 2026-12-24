@@ -1,0 +1,108 @@
+/* The cover is a title-free frame from the film, in both page themes. */
+.marketing-page.mk-product-story .mk-section.mk-presentation {
+  padding-block: 0;
+  max-width: min(1320px, calc(138svh + 12%));
+}
+.film-frame {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  container-type: inline-size;
+  background: #040810;
+  border-radius: var(--ui-radius-dialog);
+  box-shadow: 0 0 0 1px var(--tymio-line);
+}
+.film-frame video {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.film-frame .film-cover {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 3.8cqw;
+  padding-left: 9%;
+  color: #e3edf7;
+  text-align: left;
+  cursor: pointer;
+  background: transparent;
+}
+.film-frame .film-title {
+  font-size: 7.6cqw;
+  font-weight: var(--type-display-weight,750);
+  letter-spacing: -.06em;
+  line-height: 1.03;
+}
+.film-title span { color: #78b9ff; }
+.film-play {
+  display: inline-flex;
+  align-items: center;
+  gap: clamp(6px,1cqw,12px);
+  padding: 0 clamp(12px,2cqw,24px);
+  min-height: clamp(40px,5.25cqw,56px);
+  border-radius: 999px;
+  font-size: clamp(14px,1.52cqw,17px);
+  font-weight: 650;
+  letter-spacing: -.015em;
+  color: #081222;
+  background: #e3edf7;
+}
+.film-play span {
+  border-inline-start: 1px solid #08122238;
+  padding-inline-start: clamp(6px,1cqw,12px);
+  color: #3c526a;
+  font-size: .88em;
+  font-weight: 550;
+  font-variant-numeric: tabular-nums;
+}
+.film-actions {
+  display: flex;
+  align-items: center;
+  margin-top: 6px;
+}
+.film-actions a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  min-width: 44px;
+  color: var(--tymio-muted);
+  border-radius: var(--ui-radius-control);
+}
+.film-actions a:first-child {
+  margin-right: auto;
+  font-size: var(--ui-body);
+  font-weight: 600;
+  color: var(--tymio-accent);
+  gap: 9px;
+}
+.film-actions a:not(:first-child):is(:hover,:focus-visible) {
+  color: var(--tymio-accent);
+  background: var(--tymio-soft);
+}
+.film-error { color:var(--tymio-ink); margin:12px 0 0; }
+.mk-editorial .film-frame :is(button,video):focus-visible {
+  outline: 3px solid #78b9ff;
+  outline-offset: -5px;
+  border-radius: inherit;
+}
+@container (max-width: 510px) {
+  .film-frame .film-cover { padding-left: 6%; gap: 5cqw; }
+  .film-play { padding-inline: 10px; font-size: 12px; }
+  .film-play svg { width: 13px; }
+}
+@container (max-width: 310px) {
+  .film-play span { display: none; }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .film-play, .film-actions svg { transition: transform var(--ui-fast) var(--ui-ease), background-color var(--ui-fast); }
+  .film-cover:active .film-play { transform: scale(.97); }
+  @media (hover:hover) {
+    .film-cover:hover .film-play { transform: translateY(-2px); background: white; }
+    .film-actions a:first-child:hover svg { transform: translateX(4px); }
+  }
+}

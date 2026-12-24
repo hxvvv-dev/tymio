@@ -1,0 +1,116 @@
+/* A three-step product story, using the application's own interactive views. */
+.marketing-page .mk-guided-demo{padding-block:100px;scroll-margin-top:92px}
+.mk-guided-heading{margin-bottom:36px}
+.mk-guided-heading h2{margin-bottom:0}
+.mk-guided-layout{display:grid;grid-template-columns:minmax(235px,.7fr) minmax(0,1.8fr);gap:48px;align-items:start}
+.mk-guided-steps{min-width:0;padding-block:12vh}
+.mk-guided-step{display:flex;flex-direction:column;justify-content:center;min-height:55vh;padding:40px 0;position:relative}
+.mk-guided-step:before{content:'';position:absolute;inset:15% auto 15% -18px;width:2px;background:var(--mk-line);border-radius:3px;transition:background .24s ease}
+.mk-guided-step[data-active=true]:before{background:#3a91ed}
+.mk-guided-step-button{display:flex;align-items:center;gap:10px;width:max-content;max-width:100%;padding:8px 0;border:0;background:none;color:var(--mk-muted);font-size:12px;font-weight:600;text-align:left;cursor:pointer;transition:color .2s ease}
+.mk-guided-number{display:grid;place-items:center;min-width:30px;height:30px;border-radius:50%;background:var(--mk-soft);color:var(--mk-muted);font-size:10px;transition:background .2s ease,color .2s ease}
+.mk-guided-step-button>svg:last-child{opacity:0;translate:-5px 0;transition:opacity .2s ease,translate .2s ease}
+.mk-guided-step[data-active=true] .mk-guided-step-button{color:var(--mk-ink)}
+.mk-guided-step[data-active=true] .mk-guided-number{background:#176ee0;color:white}
+.mk-guided-step[data-active=true] .mk-guided-step-button>svg:last-child{opacity:1;translate:0 0}
+.mk-guided-step h3{font-size:clamp(24px,2.2vw,34px);font-weight:var(--type-display-weight);letter-spacing:var(--type-display-tracking);line-height:1.12;margin:20px 0 17px;color:var(--mk-ink);max-width:310px}
+.mk-guided-step>p{font-size:13px;line-height:1.85;color:var(--mk-muted);margin:0;max-width:290px}
+.mk-guided-try{margin-top:25px;border-top:1px solid var(--mk-line);padding-top:17px;max-width:290px}
+.mk-guided-try>span{display:block;font-size:8px;letter-spacing:1.7px;font-weight:600;color:var(--mk-muted)}
+.mk-guided-try>p{font-size:11px;line-height:1.8;margin:8px 0 0;color:var(--mk-ink)}
+.mk-guided-scroll-hint{display:flex;align-items:center;gap:8px;margin-top:28px;font-size:9px;color:var(--mk-muted)}
+.mk-guided-stage{position:sticky;top:90px;min-width:0;perspective:1300px}
+.mk-guided-stage-label{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:15px;font-size:9px;letter-spacing:.2px;color:var(--mk-muted)}
+.mk-guided-stage-label>span:first-child{display:flex;gap:8px;align-items:center}
+.mk-guided-stage-label i{width:6px;height:6px;border-radius:50%;background:#3786de;box-shadow:0 0 0 4px #3686df13}
+.mk-guided-stage .mk-app-preview{box-shadow:0 22px 70px #1b6aa915,0 0 0 5px #89cafa20;border-radius:19px}
+.mk-guided-stage .mk-app-layout{grid-template-columns:116px minmax(0,1fr)}
+.mk-guided-stage .mk-app-nav{padding:15px 8px}
+.mk-guided-stage .mk-app-nav .brand{font-size:23px}
+.mk-guided-stage .mk-app-nav .brand img{width:27px;height:35px}
+.mk-guided-stage .mk-app-nav .nav-item{font-size:10px;padding:10px 8px;gap:7px}
+.mk-guided-stage .mk-app-nav .nav-item svg{width:15px}
+.mk-guided-stage .mk-app-side-note{padding-inline:5px;font-size:10px}
+.mk-guided-stage .mk-app-framebar{padding:11px 15px;font-size:8px}
+.mk-guided-stage .mk-app-breadcrumb{padding:10px 17px;font-size:8px}
+.mk-guided-stage .mk-app-sample{font-size:6px}
+.mk-guided-stage .mk-app-content.workspace-body{padding:17px;min-height:510px;animation:mk-guided-view-in .32s cubic-bezier(.2,.7,.3,1)}
+.mk-guided-stage .mk-app-content .title-row{margin-bottom:13px}
+.mk-guided-stage .mk-app-content .title-row h3{font-size:21px;margin-block:5px}
+.mk-guided-stage .mk-app-content .calendar-toolbar h2{font-size:14px}
+.mk-guided-stage .mk-app-content .calendar-toolbar{gap:7px;margin-bottom:10px}
+.mk-guided-stage .mk-app-content .calendar-controls{margin-left:auto}
+.mk-guided-stage .mk-app-content .calendar-toolbar [role=tablist]{height:28px}
+.mk-guided-stage .mk-app-content .calendar-toolbar [role=tab]{font-size:8px;padding:5px 7px}
+.mk-guided-stage .mk-app-content .week-head{min-height:48px}
+.mk-guided-stage .mk-app-content .week-head b{font-size:18px}
+.mk-guided-stage .mk-app-content .week-scroll{height:195px;max-height:195px;overscroll-behavior:auto}
+.mk-guided-stage .mk-app-content .month-cell{min-height:43px}
+.mk-guided-stage .mk-app-content .event-block strong{font-size:9px}
+.mk-guided-stage .mk-app-content .task-overview{gap:6px;margin-block:20px}
+.mk-guided-stage .mk-app-content .task-overview>div{padding:11px}
+.mk-guided-stage .mk-app-content .task-overview>div>svg{display:none}
+.mk-guided-stage .mk-app-content .list-item{padding:13px 10px;flex-wrap:wrap}
+.mk-guided-stage .mk-app-content .group-hub-header{padding:14px;flex-wrap:wrap;gap:12px}
+.mk-guided-stage .mk-app-feedback{font-size:8px;padding:9px 17px;min-height:39px}
+.mk-guided-stage .mk-app-caption{max-width:none;width:auto;margin:0;font-size:8px;line-height:1.6;padding:10px 14px}
+.mk-guided-progress{display:flex;gap:5px;justify-content:center;margin-top:18px}
+.mk-guided-progress i{width:28px;height:3px;border-radius:3px;background:var(--mk-line);transition:background .3s ease,width .3s ease}
+.mk-guided-progress i[data-active=true]{width:48px;background:#3b8fe7}
+.mk-guided-mobile-nav{display:none}
+.mk-guided-demo button:focus-visible{outline:3px solid #409bf5;outline-offset:4px}
+@keyframes mk-guided-view-in{from{opacity:.65;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:1099px),(max-height:819px){
+ .marketing-page .mk-guided-demo{padding-block:65px}
+ .mk-guided-heading{gap:35px;margin-bottom:30px}
+ .mk-guided-mobile-nav{display:flex;gap:8px;margin-bottom:25px}
+ .mk-guided-mobile-nav button{display:flex;gap:8px;align-items:center;justify-content:center;flex:1;min-height:46px;padding:10px;border:1px solid var(--mk-line);border-radius:13px;background:var(--mk-card);color:var(--mk-muted);font-size:12px;cursor:pointer}
+ .mk-guided-mobile-nav button>span{font-size:9px;opacity:.6}
+ .mk-guided-mobile-nav button[aria-pressed=true]{color:white;background:#186fe0;border-color:#186fe0}
+ .mk-guided-layout{grid-template-columns:1fr;gap:25px}
+ .mk-guided-steps{padding:0;min-height:150px}
+ .mk-guided-step{display:none;min-height:0;padding:0;max-width:670px}
+ .mk-guided-step[data-active=true]{display:block}
+ .mk-guided-step:before,.mk-guided-step-button,.mk-guided-scroll-hint{display:none}
+ .mk-guided-step h3{font-size:28px;max-width:none;margin:0 0 10px}
+ .mk-guided-step>p{font-size:13px;max-width:650px}
+ .mk-guided-try{margin-top:13px;padding-top:0;border:0;max-width:none;display:flex;align-items:baseline;gap:9px}
+ .mk-guided-try>span{white-space:nowrap}
+ .mk-guided-try>p{margin:0}
+ .mk-guided-stage{position:relative;top:auto}
+ .mk-guided-stage .mk-app-content.workspace-body{min-height:510px}
+}
+@media(max-width:640px){
+ .marketing-page .mk-guided-demo{padding:55px 21px}
+ .mk-guided-heading{display:block;margin-bottom:25px}
+ .mk-guided-heading h2{font-size:38px}
+ .mk-guided-mobile-nav{gap:5px;margin-bottom:23px}
+ .mk-guided-mobile-nav button{gap:5px;font-size:10px;min-height:46px;padding:9px 6px}
+ .mk-guided-mobile-nav button>span{display:none}
+ .mk-guided-mobile-nav button>svg{width:14px}
+ .mk-guided-steps{min-height:181px}
+ .mk-guided-step h3{font-size:25px}
+ .mk-guided-step>p{font-size:12px}
+ .mk-guided-try>p{font-size:10px}
+ .mk-guided-stage-label{font-size:8px;margin-bottom:12px}
+ .mk-guided-stage .mk-app-layout{display:block}
+ .mk-guided-stage .mk-app-nav{padding:7px;border-right:0;border-bottom:1px solid var(--mk-line)}
+ .mk-guided-stage .mk-app-nav>.brand,.mk-guided-stage .mk-app-nav>p,.mk-guided-stage .mk-app-side-note{display:none}
+ .mk-guided-stage .mk-app-nav nav{display:flex;gap:4px}
+ .mk-guided-stage .mk-app-nav .nav-item{justify-content:center;font-size:9px;padding:10px 5px;min-height:40px}
+ .mk-guided-stage .mk-app-content.workspace-body{padding:12px;min-height:520px}
+ .mk-guided-stage .mk-app-content .calendar-toolbar [role=tablist]{width:100%;height:34px}
+ .mk-guided-stage .mk-app-content .calendar-toolbar [role=tab]{padding-inline:8px}
+ .mk-guided-stage .mk-app-content .week-scroll{height:195px}
+ .mk-guided-stage .mk-app-content .calendar-toolbar .btn{min-height:34px}
+ .mk-guided-stage .mk-app-content .calendar-toolbar .icon-btn{min-width:30px;min-height:34px}
+ .mk-guided-stage .mk-app-content .event-block strong{font-size:8px}
+ .mk-guided-stage .mk-app-content .list-item .btn{min-height:36px}
+ .mk-guided-stage .mk-app-framebar{font-size:7px;padding:10px 12px}
+ .mk-guided-stage .mk-app-breadcrumb{font-size:8px;padding:10px 12px}
+ .mk-guided-stage .mk-app-feedback{padding-inline:12px}
+}
+@media(prefers-reduced-motion:reduce){
+ .mk-guided-demo *,.mk-guided-demo *:before{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+.marketing-page[data-user-motion=paused] .mk-guided-demo *,.marketing-page[data-user-motion=paused] .mk-guided-demo *:before{animation:none!important;transition:none!important}

@@ -1,0 +1,70 @@
+/* Signature dark surfaces and calendar states. Shared roles live in brand-theme.css. */
+.dark :is(body,.tempo-shell,.biz-app,.account-page,.offer-page) { background:var(--tymio-canvas); color:var(--tymio-ink); }
+.dark .tempo-shell .workspace { background:var(--tymio-canvas); background-image:none; }
+.dark :is(.tempo-sidebar.tymio-dock [data-slot=sidebar-inner],.tempo-shell .workspace-header .topbar,.tempo-sidebar[data-mobile=true],.biz-app .biz-sidebar,.biz-app .biz-topbar) {
+  background:var(--tymio-secondary);
+  border-color:var(--tymio-line);
+  box-shadow:none;
+}
+.dark :is(.tempo-shell .workspace-context-card,.tempo-shell .daily-agenda,.tempo-shell .today-summary > div,.tempo-shell .task-overview > div,.tempo-shell .item-list,.tempo-shell .list-item,.tempo-shell .settings-card,.tempo-shell .workspace-mio,.tempo-shell .mio-hero,.tempo-shell .group-card,.tempo-shell .group-panel,.tempo-shell .mail-card,.biz-app .biz-card,.biz-app .biz-metric,.account-page .account-card,.offer-page .offer-hero) {
+  background:var(--tymio-surface);
+  border-color:var(--tymio-line);
+  box-shadow:none;
+}
+.dark :is(.event-dialog,.search-dialog,.mio-panel,.biz-dialog,.biz-company-menu,[data-slot=dialog-content],[data-slot=sheet-content],[data-slot=popover-content],[data-slot=dropdown-menu-content],[data-slot=select-content]) {
+  background:var(--tymio-raised);
+  border-color:var(--tymio-line);
+  color:var(--tymio-ink);
+  box-shadow:var(--tymio-dialog-shadow);
+}
+.dark .tempo-shell :is(.nav-item,.workspace-switcher a)[data-active=true],
+.dark .tempo-shell .nav-item[data-active=true],
+.dark .tempo-sidebar .workspace-switcher a[aria-current=page],
+.dark .biz-app .biz-nav button[aria-current=page] {
+  background:var(--tymio-nav-active);
+  color:var(--tymio-nav-accent);
+  box-shadow:none;
+}
+.dark :is(.tempo-sidebar .nav-item,.biz-app .biz-nav button,.tempo-shell .workspace-mobile-nav button):hover { background:var(--tymio-soft); }
+.dark :is(.tempo-shell .workspace-week-chart button[data-today] .workspace-week-bar > span,.tempo-shell .workspace-week-chart button:hover .workspace-week-bar > span) { background:var(--tymio-accent); }
+.dark :is(.tempo-shell .workspace-search,.tempo-shell .workspace-filters .pick,.tempo-shell .calendar-period-arrows,.tempo-shell .calendar-today-button) { background:var(--tymio-secondary); border-color:var(--tymio-line); color:var(--tymio-ink); box-shadow:none; }
+.dark :is(.tempo-shell .workspace-search,.tempo-shell .workspace-filters .pick,.tempo-shell .calendar-period-arrows,.tempo-shell .calendar-today-button):hover { background:var(--tymio-soft); }
+.dark :is(.tempo-shell .workspace-body .eyebrow,.tempo-shell .workspace-timezone,.tempo-shell .workspace-context-card small,.tempo-shell .item-main span) { color:var(--tymio-muted); }
+.dark :is(input,textarea)::placeholder { color:var(--tymio-muted); }
+.dark :is(button,input,textarea,select,a,[role=tab]):focus-visible { outline:2px solid var(--tymio-ring); outline-offset:2px; }
+/* User-defined event colours remain untouched. */
+.dark .calendar-view.calendar-premium {
+  --calendar-surface:var(--tymio-surface);
+  --calendar-soft:var(--tymio-surface);
+  --calendar-line:var(--tymio-line);
+  --calendar-grid-line:var(--tymio-line);
+  --calendar-ink:var(--tymio-ink);
+  --calendar-muted:var(--tymio-muted);
+  --calendar-blue:var(--tymio-nav-accent);
+  --calendar-cyan:var(--tymio-accent);
+  --calendar-focus:var(--tymio-ring);
+  --calendar-hover:var(--tymio-soft);
+}
+.dark .calendar-view.calendar-premium :is(.calendar-board,.week-head,.week-scroll,.week-body) { background:var(--tymio-surface)!important; border-color:var(--tymio-line); box-shadow:none; }
+.dark .calendar-view.calendar-premium :is(.week-head .is-today,.day-column[data-calendar-today],.month-cell[data-calendar-today]) { background:var(--tymio-calendar-today)!important; }
+.dark .calendar-view.calendar-premium :is(.week-head b[aria-current=date],.day-number.today) { background:var(--tymio-button); color:#fff; box-shadow:none; }
+.dark .calendar-view.calendar-premium :is([data-slot=tabs-list],.calendar-period-arrows) { background:var(--tymio-secondary); border-color:var(--tymio-line); box-shadow:none; }
+.dark .calendar-view.calendar-premium [data-slot=tabs-trigger][data-state=active] { background:var(--tymio-nav-active); border-color:var(--tymio-line); color:var(--tymio-nav-accent); box-shadow:none; }
+.dark .calendar-view.calendar-premium .event-block:focus-visible,
+.dark .calendar-view.calendar-premium .month-event:focus-visible { border-color:var(--tymio-accent)!important; outline:2px solid var(--tymio-accent); }
+.dark .calendar-motion-board { --calendar-accent:var(--tymio-accent); }
+.dark [data-ui-overlay=backdrop] { background:var(--tymio-overlay); }
+.dark .mail-family-panel { background:var(--tymio-surface); border-color:var(--tymio-line); color:var(--tymio-ink); }
+.dark .mail-family-icon { background:var(--tymio-soft); color:var(--tymio-nav-accent); }
+.dark .tempo-shell .task-check.checked .task-check-box { background:var(--tymio-button); border-color:var(--tymio-button); color:#fff; }
+.dark .tempo-shell .workspace-mobile-nav { background:var(--tymio-secondary); border-color:var(--tymio-line); box-shadow:none; }
+.dark .tempo-shell .workspace-mobile-nav button[aria-current=page] { background:var(--tymio-nav-active); color:var(--tymio-nav-accent); }
+.dark :is(button,input,select,textarea):disabled { color:var(--tymio-disabled); opacity:1; cursor:not-allowed; }
+.dark :is(.toast,[data-sonner-toast],[role=status]) { border-color:var(--tymio-line); }
+.dark :is(.settings-card,.group-panel,.account-card,.biz-card,.mail-card) { border-width:1px; }
+.dark .marketing-page { --mk-paper:var(--tymio-canvas); --mk-card:var(--tymio-surface); --mk-line:var(--tymio-line); --mk-ink:var(--tymio-ink); --mk-muted:var(--tymio-muted); }
+.dark .marketing-page .mk-hero-glow { background:radial-gradient(ellipse at 70% 50%,rgb(59 130 246 / 9%),transparent 65%); }
+.dark .marketing-page .mk-demo-tabs button[aria-pressed=true] { background:var(--tymio-nav-active); border-color:var(--tymio-line); color:var(--tymio-nav-accent); }
+.dark .marketing-page .mk-demo-days [data-active=true] b { background:var(--tymio-button); }
+.dark .marketing-page .lavender { background:var(--tymio-nav-active); color:var(--tymio-ink); border-color:var(--tymio-accent); }
+@media (prefers-reduced-motion:reduce) { .dark :is(button,input,textarea,select,a,[role=tab]) { transition:none; } }

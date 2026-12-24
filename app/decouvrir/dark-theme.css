@@ -1,0 +1,31 @@
+/* The layout and illustration are shared with the light theme. Night changes their ink and paper. */
+.dark .mk-color-story {
+  --mk-paper: var(--tymio-canvas);
+  --mk-ink: var(--tymio-ink);
+  --mk-muted: var(--tymio-muted);
+  --mk-card: var(--tymio-surface);
+  --mk-soft: var(--tymio-secondary);
+  --mk-line: var(--tymio-line);
+  --mk-violet: var(--tymio-accent);
+  --mk-coral: var(--tymio-accent);
+  --mk-sun: var(--tymio-mio);
+  --mk-editorial-accent: var(--mk-violet);
+  --story-accent: var(--mk-violet);
+  --story-tint: var(--tymio-raised);
+
+  :is(a, button, summary):focus-visible { outline-color: var(--tymio-ring); }
+  .mk-button-primary,
+  .mk-guided-mobile-nav button[aria-pressed=true],
+  .mk-guided-step[data-active=true] .mk-guided-number {
+    background: var(--tymio-button);
+    color: var(--tymio-button-ink);
+  }
+  .mk-button-primary:hover { background: var(--tymio-button-hover); }
+  .mk-account-note { color: var(--mk-muted); }
+  .mk-hero-foot svg { color: var(--mk-violet); }
+  .mk-final-invite { background:var(--tymio-secondary); }
+  .mk-final-invite { border-color: var(--mk-line); }
+  .mk-invite-wave i { background: var(--mk-sun); }
+  .mk-invite-card > svg { color: var(--tymio-success); }
+  .mk-final-invite h2 em { color: var(--mk-violet) !important; }
+}

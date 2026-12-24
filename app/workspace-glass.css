@@ -1,0 +1,107 @@
+/* Glass frames around the workspace; dense data keeps a stable, opaque base. */
+.dark .tempo-shell {
+  background: var(--glass-canvas);
+}
+.dark .tempo-shell .workspace {
+  background: transparent;
+}
+.dark .tempo-sidebar { border-color: var(--glass-border); }
+.dark .calendar-motion-board { --calendar-accent: var(--tymio-accent); }
+.dark .event-note-prompt > svg { color: var(--tymio-accent); }
+.dark .tempo-shell .progress-value { stroke: var(--tymio-accent); }
+.dark .tempo-shell .task-check.checked .task-check-box {
+  background: var(--tymio-button);
+  border-color: var(--tymio-button);
+  color: var(--tymio-button-ink);
+}
+.dark [data-ui-overlay="backdrop"] {
+  background: color-mix(in srgb, var(--tymio-canvas) 62%, transparent);
+}
+.dark .tempo-shell .topbar,
+.dark .tempo-sidebar [data-slot=sidebar-inner],
+.dark .tempo-sidebar[data-mobile=true] {
+  background: var(--glass-sheen), var(--glass-surface);
+  border-color: var(--glass-border);
+  box-shadow: inset 0 1px 0 var(--glass-highlight);
+  -webkit-backdrop-filter: var(--glass-filter);
+  backdrop-filter: var(--glass-filter);
+}
+.dark .tempo-sidebar .workspace-switcher,
+.dark .tempo-shell .workspace-search {
+  background: var(--glass-inset);
+  border-color: var(--glass-border);
+  box-shadow: inset 0 1px 3px rgb(0 8 20 / 14%);
+}
+.dark .tempo-sidebar .free-plan-link { background: var(--tymio-raised); }
+.dark .tempo-sidebar .free-plan-link:hover { background: var(--tymio-soft); }
+.dark .tempo-sidebar .nav-item[data-active=true],
+.dark .tempo-sidebar .workspace-switcher a[aria-current=page] {
+  background: var(--glass-selection);
+  color: var(--tymio-ink);
+  box-shadow: inset 0 1px 0 var(--glass-highlight), inset 2px 0 var(--tymio-accent);
+}
+.dark .tempo-shell :is(.settings-card,.daily-agenda,.empty-card,.team-tile,.group-action-card,.group-panel,.group-card,.mail-card,.workspace-context-card) {
+  background: var(--glass-sheen), var(--glass-surface);
+  border-color: var(--glass-border);
+  box-shadow: var(--glass-shadow);
+}
+.dark .tempo-shell .task-overview { box-shadow: none; }
+.dark .tempo-shell :is(.today-summary,.task-overview) > div {
+  background: var(--glass-sheen), var(--glass-surface);
+  border-color: var(--glass-border);
+  box-shadow: inset 0 1px 0 var(--glass-highlight), 0 8px 26px rgb(2 11 26 / 12%);
+}
+.dark .tempo-shell :is(.mio-hero,.workspace-mio) {
+  background: radial-gradient(ellipse at 85% 15%, var(--glass-tint), transparent 58%),
+    var(--glass-sheen), var(--glass-surface);
+  border-color: var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  -webkit-backdrop-filter: var(--glass-filter);
+  backdrop-filter: var(--glass-filter);
+}
+.dark .tempo-shell .mio-hero-light { opacity: .16; }
+.dark .tempo-shell .mio-hero .voice-start,
+.dark .tempo-shell .btn.primary,
+.dark .tempo-sidebar [data-slot=sidebar-content] > .workspace-create {
+  background: var(--glass-button);
+  border-color: var(--tymio-button-hover);
+  color: var(--tymio-button-ink);
+  box-shadow: inset 0 1px 0 var(--glass-highlight), 0 5px 16px var(--tymio-glow);
+}
+.dark .tempo-shell .calendar-view.calendar-premium .calendar-board {
+  border-color: var(--glass-border);
+  box-shadow: var(--glass-shadow);
+}
+.dark .tempo-shell .calendar-view.calendar-premium .week-head,
+.dark .tempo-shell .calendar-view.calendar-premium .month-labels {
+  background: var(--glass-sheen), var(--tymio-raised);
+}
+.dark .tempo-shell .calendar-view.calendar-premium [data-slot=tabs-list] {
+  background: var(--glass-inset);
+  border-color: var(--glass-border);
+  box-shadow: inset 0 1px 0 rgb(201 235 255 / 6%);
+}
+.dark .tempo-shell .calendar-view.calendar-premium [data-slot=tabs-trigger][data-state=active] {
+  background: var(--glass-sheen), var(--tymio-nav-active);
+  border-color: var(--tymio-input);
+  color: var(--tymio-ink);
+  box-shadow: 0 3px 8px rgb(0 8 24 / 18%), inset 0 1px 0 var(--glass-highlight);
+}
+.dark :is(.event-dialog,.search-dialog,.mio-panel) {
+  background: var(--glass-sheen), var(--tymio-surface);
+  border-color: var(--glass-border);
+  box-shadow: var(--glass-shadow);
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .dark .tempo-shell :is(.team-tile,.group-action-card):hover {
+    border-color: var(--tymio-accent);
+    box-shadow: 0 16px 38px rgb(2 11 26 / 22%), inset 0 1px 0 rgb(232 248 255 / 28%);
+  }
+}
+@media (max-width: 700px) {
+  .dark .tempo-shell { --glass-filter: blur(12px) saturate(110%); }
+  .dark .tempo-shell :is(.mio-hero,.workspace-mio) { -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+@media (prefers-reduced-transparency: reduce), (forced-colors: active) {
+  .dark .tempo-shell { --glass-filter: none; }
+}

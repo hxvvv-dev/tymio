@@ -1,0 +1,349 @@
+/* Shared measurements and motion. The two colour palettes live in brand-theme.css. */
+:root {
+  --ui-unit: 4px;
+  --ui-gap: calc(2 * var(--ui-unit));
+  --ui-inset: calc(3 * var(--ui-unit));
+  --ui-pad: calc(4 * var(--ui-unit));
+  --ui-panel-pad: calc(5 * var(--ui-unit));
+  --ui-section: calc(6 * var(--ui-unit));
+  --ui-radius-small: 8px;
+  --ui-radius-control: 10px;
+  --ui-radius-card: 16px;
+  --ui-radius-dialog: 20px;
+  --ui-radius-menu: 12px;
+  --ui-control: 44px;
+  --ui-caption: .75rem;
+  --ui-label: .8125rem;
+  --ui-body: .875rem;
+  --ui-heading: 1.125rem;
+  --ui-title: clamp(1.625rem, 2.2vw, 2rem);
+  --ui-ease: cubic-bezier(.22, 1, .36, 1);
+  --ui-ease-out: cubic-bezier(.4, 0, 1, 1);
+  --ui-press: 110ms;
+  --ui-fast: 160ms;
+  --ui-layout: 260ms;
+  --ui-confirm: 420ms;
+  --ui-stagger: 24ms;
+  --ui-settle: cubic-bezier(.22, 1.18, .38, 1);
+  --ui-enter: 220ms;
+  --ui-exit: 180ms;
+  --ui-feedback: color var(--ui-fast) ease, background-color var(--ui-fast) ease,
+    border-color var(--ui-fast) ease, box-shadow var(--ui-fast) ease;
+}
+
+body :is(.tempo-shell, .biz-app, .account-page, .info-page, .tymio-not-found, .workspace-loading) {
+  color: var(--tymio-ink);
+  background: var(--tymio-canvas);
+}
+.tempo-shell .workspace { background: var(--tymio-canvas); }
+.tempo-shell .skip-to-content { background: var(--tymio-button); color: var(--tymio-button-ink); }
+.tempo-shell .workspace-body > .title-row h1,
+.tempo-shell .workspace-body[data-page=calendar] .title-row h1,
+.biz-app .biz-page-header h1, .account-page.account-polish .account-card h1 {
+  font-size: var(--ui-title);
+  font-weight: var(--type-display-weight);
+  letter-spacing: var(--type-display-tracking);
+  line-height: 1.2;
+  text-wrap: balance;
+}
+.tempo-shell :is(.settings-card,.daily-agenda,.group-action-card,.group-panel) h2,
+.biz-app .biz-card h2, .account-polish .account-card h2, .info-page .settings-card h2 {
+  font-size: var(--ui-heading);
+  font-weight: var(--type-heading-weight);
+  line-height: 1.35;
+  letter-spacing: var(--type-heading-tracking);
+}
+.tempo-shell :is(.field-note,.history-row p,.history-row .muted,.settings-card > p:not(.error,.success,.status-banner)),
+.event-dialog .field-note, .account-page .account-card .field-note {
+  color: var(--tymio-muted);
+  line-height: 1.55;
+}
+.tempo-shell .history-row p, .event-dialog .field-note { font-size: var(--ui-label); }
+.tempo-shell :is(.history-row,.day-progress,.task-overview,.today-summary,.workspace-week-chart),
+.biz-app :is(.biz-metric,table), .account-metrics, .account-card table {
+  font-variant-numeric: tabular-nums;
+}
+.tempo-shell .category-list { gap: var(--ui-gap); margin-block: var(--ui-pad); }
+.tempo-shell .settings-card .category-list > span {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ui-gap);
+  color: var(--tymio-ink);
+  background: color-mix(in srgb,var(--event-color) 10%,var(--tymio-surface));
+  border-radius: var(--ui-radius-small);
+  font-size: var(--ui-label);
+}
+.category-list > span::before {
+  content: "";
+  width: var(--ui-gap);
+  height: var(--ui-gap);
+  border-radius: 50%;
+  background: var(--event-color);
+}
+.tempo-shell :is(.workspace-context-card,.settings-card,.daily-agenda,.task-overview > div,
+  .today-summary > div,.item-list,.group-action-card,.group-panel,.team-tile,.mail-card,.mail-empty,.empty-card),
+.biz-app :is(.biz-card,.biz-metric), .info-page .install-grid .settings-card, .workspace-loading .loading-calendar {
+  border-radius: var(--ui-radius-card);
+  border-color: var(--tymio-line);
+  background: var(--tymio-surface);
+  box-shadow: var(--tymio-shadow);
+}
+.tempo-shell :is(.workspace-context-card,.settings-card,.daily-agenda,.group-action-card),
+.info-page .install-grid .settings-card { padding: var(--ui-panel-pad); }
+.tempo-shell .history-row { padding: var(--ui-pad) var(--ui-panel-pad); border-color: var(--tymio-line); }
+.tempo-shell .workspace-context { gap: var(--ui-pad); }
+.tempo-shell :is(.empty-card,.mail-empty) { color: var(--tymio-muted); }
+.tempo-shell :is(.empty-card,.mail-empty) :is(h2,h3,strong) { color: var(--tymio-ink); }
+.tempo-shell .workspace-mio, .tempo-shell .mio-hero {
+  background: linear-gradient(110deg,var(--tymio-surface),var(--tymio-raised));
+  border-color: var(--tymio-line);
+  box-shadow: var(--tymio-shadow);
+  border-radius: var(--ui-radius-card);
+}
+.tempo-shell .workspace-mio .workspace-mio-write, .account-polish .account-back,
+.account-polish .account-footer a, .account-polish .account-link { color: var(--tymio-accent); }
+
+/* Keep compact icon buttons and in-grid controls at their native sizes. */
+body :is(.btn,.biz-btn,.offer-button,.mk-button,.calendar-today-button,.calendar-period-arrows) {
+  border-radius: var(--ui-radius-control);
+  font-size: var(--ui-body);
+  font-weight: 600;
+  gap: var(--ui-gap);
+}
+body :is(.account-actions,.form-footer,.group-input-row,.biz-dialog) :is(.btn,.biz-btn) {
+  min-height: var(--ui-control);
+}
+body :is(.btn.primary,.biz-btn.is-primary,.tempo-sidebar .workspace-create,.mio-hero .voice-start,
+  .offer-page .offer-button--primary,.mk-nav .mk-button-primary,.mk-hero-actions .mk-button-primary,
+  [data-slot=button][data-variant=default]) {
+  color: var(--tymio-button-ink);
+  background: var(--tymio-button);
+  border-color: var(--tymio-button);
+  box-shadow: none;
+  transition: var(--ui-feedback);
+}
+body :is(.btn.primary,.biz-btn.is-primary,.tempo-sidebar .workspace-create,.mio-hero .voice-start,
+  .offer-page .offer-button--primary,.mk-nav .mk-button-primary,.mk-hero-actions .mk-button-primary,
+  [data-slot=button][data-variant=default]):enabled:hover,
+body a:is(.btn.primary,.offer-button--primary,.mk-nav .mk-button-primary,.mk-hero-actions .mk-button-primary):hover {
+  background: var(--tymio-button-hover);
+  color: var(--tymio-button-ink);
+  border-color: var(--tymio-button-hover);
+  box-shadow: none;
+  transform: none;
+}
+body :is(.btn.primary,.biz-btn.is-primary,.tempo-sidebar .workspace-create,.mio-hero .voice-start,
+  .offer-page .offer-button--primary,.mk-nav .mk-button-primary,.mk-hero-actions .mk-button-primary,
+  [data-slot=button][data-variant=default]):not(:disabled):active {
+  background: var(--tymio-button-active);
+  border-color: var(--tymio-button-active);
+}
+body :is(.btn,.biz-btn):disabled {
+  color: var(--tymio-disabled);
+  background: var(--tymio-soft);
+  border-color: var(--tymio-line);
+  opacity: 1;
+  box-shadow: none;
+}
+body :is(.event-dialog,.search-dialog,.settings-card,.account-card,.group-input-row,.biz-app,.biz-dialog,.daily-agenda)
+  :is(input:not([type]),input:is([type=text],[type=email],[type=password],[type=search],[type=number],[type=datetime-local],[type=date],[type=time],[type=url],[type=tel]),textarea,select,[data-slot=select-trigger]) {
+  border-color: var(--tymio-field-line);
+  border-radius: var(--ui-radius-control);
+  color: var(--tymio-ink);
+  background-color: var(--tymio-field);
+  transition: var(--ui-feedback);
+}
+:is(input,textarea)::placeholder { color: var(--tymio-muted); opacity: 1; }
+body :is(.event-dialog,.account-card,.settings-card,.biz-dialog) :is(input,textarea,select,[data-slot=select-trigger]):focus-visible {
+  outline: 2px solid var(--tymio-ring);
+  outline-offset: 2px;
+  border-color: var(--tymio-ring);
+}
+body :is(.event-dialog,.search-dialog,.mio-panel,.biz-dialog,[data-ui-overlay=dialog]) {
+  border-radius: var(--ui-radius-dialog);
+  box-shadow: var(--tymio-dialog-shadow);
+}
+body :is([data-ui-overlay=menu],[data-ui-overlay=popover],.biz-company-menu,[data-sonner-toast]) {
+  background: var(--popover);
+  color: var(--tymio-ink);
+  border-color: var(--tymio-line);
+  border-radius: var(--ui-radius-menu);
+  box-shadow: var(--tymio-dialog-shadow);
+}
+body [data-sonner-toaster] {
+  --normal-bg: var(--popover);
+  --normal-text: var(--tymio-ink);
+  --normal-border: var(--tymio-line);
+  --success-text: var(--tymio-success);
+  --error-text: var(--tymio-error);
+  --warning-text: var(--tymio-warning);
+  --info-text: var(--tymio-info);
+}
+body :is([data-ui-overlay=tooltip],.mio-tooltip) {
+  border-radius: var(--ui-radius-small);
+  font-size: var(--ui-caption);
+  line-height: 1.45;
+  background: var(--tymio-ink);
+  color: var(--tymio-canvas);
+}
+body :is(.biz-card,.account-card) table :is(th,td) {
+  padding-block: var(--ui-inset);
+  border-color: var(--tymio-line);
+  text-align: start;
+}
+body :is(.biz-card,.account-card) table th { color: var(--tymio-muted); font-weight: 600; }
+@media (hover:hover) {
+  .tempo-shell .item-list .list-item:hover, .tempo-shell .team-tile:hover,
+  .biz-card tbody tr:hover, .account-card tbody tr:hover { background-color: var(--tymio-soft); }
+}
+@media (max-width:767px) {
+  .tempo-shell :is(.workspace-context-card,.settings-card,.daily-agenda,.group-action-card),
+  .info-page .install-grid .settings-card { padding: var(--ui-pad); }
+  .tempo-shell .workspace-body > .title-row h1,
+  .tempo-shell .workspace-body[data-page=calendar] .title-row h1 { font-size: 1.4375rem; }
+  body :is(.event-dialog,.search-dialog,.settings-card,.account-card,.biz-dialog) :is(input,textarea,select) { font-size: 1rem; }
+}
+@media (prefers-reduced-motion:no-preference) {
+  body, .tempo-shell .workspace, .tempo-shell .topbar, .tempo-sidebar [data-slot=sidebar-inner],
+  .workspace-context-card, .settings-card, .daily-agenda, .item-list, .list-item, .history-row,
+  .biz-app, .biz-card, .account-card, .account-page, .marketing-page, .offer-page,
+  .calendar-premium :is(.week-head,.day-column,.month-cell,.week-body,.hours) { transition: var(--ui-feedback); }
+  .tempo-shell .workspace-body {
+    --motion-x:calc(var(--page-direction,0) * 8px);
+    animation:tymio-slide var(--ui-enter) var(--ui-ease);
+  }
+  .tempo-shell .workspace-body[data-page=today] { animation:none; }
+}
+
+
+/* Leave the last row reachable above Mio and the mobile tab bar. */
+@media (min-width:768px) {
+  .tempo-shell .workspace-body { padding-bottom: 128px; }
+}
+@media (max-width:1024px) and (min-width:768px) {
+  .tempo-shell .mio-launcher { width:56px; height:68px; }
+}
+.tempo-shell .tempo-sidebar [data-slot=sidebar-content] > .workspace-create,
+.tempo-shell .workspace-mio .btn.primary { box-shadow:none; }
+.tempo-shell .workspace-body .today-summary > div::before,
+.tempo-shell .workspace-body .today-summary > div::after { background:none; }
+.tempo-shell .workspace-body .workspace-mio-avatar > .mio-companion { width:44px; height:50px; }
+.tempo-shell .workspace-body .workspace-mio-avatar { background:transparent; border:0; box-shadow:none; }
+.tempo-shell :is(.workspace-week-chart,.task-overview,.today-summary) svg { stroke-width:1.75; }
+.tempo-shell .workspace-week-chart button[data-today] { color:var(--tymio-accent); font-weight:600; }
+.tempo-shell .workspace-body .workspace-week-chart button:not([data-today]):not(:hover) .workspace-week-bar > span {
+  background:color-mix(in srgb,var(--tymio-accent) 46%,var(--tymio-surface));
+}
+.tempo-shell .nav-item > .nav-count, .tempo-shell .item-list :is(.category-badge,.priority) {
+  border-radius:var(--ui-radius-small);
+  font-size:var(--ui-caption);
+}
+.tempo-shell .item-list .priority {
+  color:var(--tymio-warning);
+  background:color-mix(in srgb,var(--tymio-warning) 10%,var(--tymio-surface));
+}
+.tempo-shell .workspace-body :is(.settings-card,.group-panel,.daily-agenda) .text-btn { color:var(--tymio-accent); }
+.tempo-shell .workspace-body :is(.btn,.biz-btn):disabled { color:var(--tymio-disabled); }
+
+/* Motion roles. Individual transform properties leave positioning to the component. */
+@keyframes tymio-slide {
+  from { opacity:.72; transform:translate3d(var(--motion-x,0px),var(--motion-y,0px),0); }
+  to { opacity:1; transform:none; }
+}
+@keyframes tymio-fade { from { opacity:.45; } }
+@keyframes tymio-confirm {
+  from { scale:.9; }
+  45% { scale:1.04; }
+  to { scale:1; }
+}
+@keyframes tymio-value { from { opacity:.4; translate:0 3px; } }
+@keyframes tymio-grow { from { transform:scaleY(0); } }
+@keyframes tymio-horizon { from { opacity:.65; translate:6px 0; } }
+@keyframes tymio-busy { to { rotate:1turn; } }
+
+/* Measurements only move this marker. Buttons never leave their hit areas. */
+[data-tracking]:not(.workspace-mobile-nav) { position:relative; }
+[data-tracking]::before {
+  content:"";
+  pointer-events:none;
+  position:absolute;
+  z-index:2;
+  left:0;
+  top:0;
+  width:18px;
+  height:2px;
+  border-radius:4px;
+  background:var(--tymio-accent);
+  transform:translate3d(var(--track-x),var(--track-y),0) translate(-50%,-50%);
+}
+[data-tracking=side]::before { width:3px; height:18px; }
+[data-tracking=date]::before {
+  width:var(--track-size);
+  height:var(--track-size);
+  background:none;
+  border-radius:7px;
+  border:1px solid var(--tymio-nav-button);
+}
+.tempo-shell .workspace-week-bar > span { height:100%; transform-origin:center bottom; }
+@media(prefers-reduced-motion:no-preference) {
+  [data-tracking]::before { transition:transform var(--ui-layout) var(--ui-ease); }
+  .tempo-shell .workspace-week-bar > span {
+    animation:tymio-grow var(--ui-layout) var(--ui-ease);
+    transition:transform var(--ui-layout) var(--ui-ease),background-color var(--ui-fast) ease;
+  }
+  .motion-stat { display:inline-block; animation:tymio-value var(--ui-enter) var(--ui-ease); }
+  .day-home .day-horizon { animation:tymio-horizon var(--ui-confirm) var(--ui-ease); }
+  .day-home .day-check input:checked + svg,
+  [data-sonner-toast][data-type=success] [data-icon] svg {
+    animation:tymio-confirm var(--ui-confirm) var(--ui-settle);
+  }
+  .tempo-shell :is(.settings-card,.group-panel,.mail-card:nth-of-type(-n+5),.workspace-context-card,.task-overview > div),
+  .biz-app .biz-heading, .mail-dialog .daily-entry:nth-of-type(-n+5) {
+    --motion-y:5px;
+    animation:tymio-slide var(--ui-enter) var(--ui-ease) backwards;
+  }
+  :is(.settings-card,.mail-card,.workspace-context-card,.task-overview > div,.mail-dialog .daily-entry):nth-child(2) {
+    animation-delay:var(--ui-stagger);
+  }
+  :is(.settings-card,.mail-card,.workspace-context-card,.task-overview > div,.mail-dialog .daily-entry):nth-child(3) {
+    animation-delay:calc(2 * var(--ui-stagger));
+  }
+  .tempo-shell :is(.empty-card,.day-empty,.status-banner,.workspace-reset),
+  .biz-app .biz-banner, .event-form [role=alert] { animation:tymio-fade var(--ui-enter) ease-out; }
+  .tempo-shell .day-home :is(.day-panel,.daily-agenda),
+  .tempo-shell .workspace-context-card {
+    transition:var(--ui-feedback),translate var(--ui-fast) var(--ui-ease);
+  }
+  body :is(.tempo-shell,.day-home,.event-dialog,.biz-app,.account-page,.offer-page,.marketing-page)
+    :is(.btn,.icon-btn,.biz-btn,.day-icon,.workspace-create,.offer-button,.mk-button,.workspace-account,.theme-toggle) {
+    transition:var(--ui-feedback),scale var(--ui-press) var(--ui-ease);
+  }
+  body :is(.btn,.biz-btn,.day-icon,.workspace-create,.offer-button,.mk-button,.icon-btn,.workspace-account,.theme-toggle):active:not(:disabled) {
+    scale:.975;
+  }
+  [data-sonner-toaster] [data-sonner-toast]:not([data-swiping=true]) {
+    transition-duration:var(--ui-enter);
+    transition-timing-function:var(--ui-ease);
+  }
+  [data-sonner-toaster] [data-sonner-toast][data-removed=true] { transition-duration:var(--ui-exit); }
+  .event-dialog button[aria-busy=true]::before {
+    content:"";
+    width:14px;
+    height:14px;
+    border-radius:50%;
+    border:2px solid currentColor;
+    border-top-color:transparent;
+    animation:tymio-busy .8s linear infinite;
+  }
+}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  .tempo-shell .day-home :is(.day-panel,.daily-agenda):hover,
+  .tempo-shell .workspace-context-card:hover {
+    translate:0 -2px;
+    border-color:color-mix(in srgb,var(--tymio-accent) 24%,var(--tymio-line));
+    box-shadow:var(--tymio-shadow);
+  }
+}
+@media (prefers-reduced-motion:reduce) {
+  [data-tracking]::before, [data-sonner-toaster] [data-sonner-toast] { transition:none!important; }
+}

@@ -1,0 +1,42 @@
+.tymio-not-found {
+  min-height:100svh;
+  display:grid;
+  place-items:center;
+  padding:24px;
+  color:var(--foreground);
+  background:var(--tymio-canvas);
+}
+.tymio-not-found-card {
+  width:min(100%,590px);
+  padding:clamp(24px,6vw,52px);
+  border:1px solid var(--border);
+  border-radius:var(--ui-radius-dialog);
+  background:var(--card);
+  box-shadow:var(--tymio-shadow);
+}
+.tymio-not-found-brand {
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  color:var(--foreground);
+  font-size:27px;
+  font-weight:780;
+  letter-spacing:-.07em;
+}
+.tymio-not-found-brand img { width:34px; height:40px; object-fit:contain; }
+.tymio-not-found-brand span { color:var(--primary); margin-inline-start:-7px; }
+.tymio-not-found-label {
+  margin:24px 0 5px;
+  color:var(--muted-foreground);
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+}
+.tymio-not-found h1 { margin:0; font-size:clamp(32px,6vw,54px); line-height:1.08; font-weight:var(--type-display-weight); letter-spacing:var(--type-display-tracking); }
+.tymio-not-found-description { margin:14px 0 23px; max-width:44ch; line-height:1.6; color:var(--muted-foreground); }
+.tymio-not-found nav { display:flex; flex-wrap:wrap; align-items:center; gap:8px 16px; }
+.tymio-not-found nav a { display:inline-flex; min-height:44px; align-items:center; gap:8px; font-size:14px; font-weight:650; color:var(--foreground); }
+.tymio-not-found nav a:hover { text-decoration:underline; text-underline-offset:3px; }
+.tymio-not-found nav .tymio-not-found-primary { padding:8px 14px; border-radius:11px; background:var(--primary); color:var(--primary-foreground); }
+.tymio-not-found a:focus-visible { outline:2px solid var(--ring); outline-offset:3px; border-radius:8px; }

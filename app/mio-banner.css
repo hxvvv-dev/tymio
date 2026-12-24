@@ -1,0 +1,37 @@
+/* Mio's invitation to talk: decorative motion, never a microphone status. */
+.voice-hero{isolation:isolate;min-height:176px;padding:28px 30px;gap:26px;border-radius:22px;background:radial-gradient(ellipse at 0% 100%,#147bbc33,transparent 55%),linear-gradient(110deg,#0c2344,#0b3056 65%,#07495e);border-color:#25829b70;box-shadow:0 12px 32px #04152a18,inset 0 1px 0 #b0ecff12}
+.voice-hero::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(115deg,transparent 25%,#66eaff0d 45%,transparent 65%);background-size:220% 100%}
+.voice-hero::after{display:none}
+.voice-orb{width:100px;height:100px;border-radius:50%;background:radial-gradient(circle,#08c9ed22,transparent 70%);box-shadow:none}
+.voice-orb::before,.voice-orb::after{content:"";position:absolute;inset:5px;border:1px solid #61e6fc28;border-radius:50%;pointer-events:none}
+.voice-orb::after{inset:-7px;border-style:dashed;border-color:#61e6fc18}
+.voice-orb img{position:relative;z-index:1;width:122px;height:122px;filter:drop-shadow(0 8px 14px #00d8ed35)}
+.voice-copy h2{font-size:clamp(22px,2vw,29px);letter-spacing:-.8px;color:#f2f9ff}
+.voice-eyebrow{font-size:10px;letter-spacing:2px;color:#76e4ef}
+.voice-example{color:#bdd2e9!important;font-size:13px!important}
+.voice-example-label{display:block;color:#86aeca;font-size:10px;letter-spacing:.4px;margin:10px 0 3px}
+.mio-banner-wave{display:flex;align-items:center;justify-content:center;gap:5px;flex:0 1 145px;height:68px;opacity:.65;pointer-events:none}
+.mio-banner-wave i{display:block;width:4px;border-radius:5px;background:linear-gradient(#86f4ff,#139fe1);transform-origin:center}
+.voice-start{position:relative;border-color:#5bc3ff80;border-radius:14px;min-height:52px;box-shadow:0 7px 22px #0077ff30,inset 0 1px 0 #b0e5ff38}
+.voice-write{padding:6px 10px;border-radius:8px}
+.voice-start:focus-visible,.voice-write:focus-visible{outline:2px solid #96f3ff;outline-offset:5px}
+@media(prefers-reduced-motion:no-preference){
+ .voice-orb img{animation:mio-banner-arrive 900ms cubic-bezier(.2,.75,.25,1) both}
+ .voice-hero::before{animation:mio-banner-light 1800ms ease-out both}
+ .mio-banner-wave i{animation:mio-banner-wave 850ms ease-in-out 2 alternate;animation-delay:var(--wave-delay)}
+ .voice-start,.voice-write{transition:transform 180ms ease,box-shadow 180ms ease,background-color 180ms ease}
+ .voice-start:active{transform:scale(.97)}
+ .voice-hero:focus-within .mio-banner-wave i{animation:mio-banner-wave 750ms ease-in-out 2 alternate;animation-delay:var(--wave-delay)}
+ @media(hover:hover){
+  .voice-hero:hover .voice-orb img{animation:mio-banner-float 1600ms ease-in-out 2}
+  .voice-hero:hover .mio-banner-wave i{animation:mio-banner-wave 750ms ease-in-out 2 alternate;animation-delay:var(--wave-delay)}
+  .voice-start:hover{transform:translateY(-2px);box-shadow:0 10px 28px #008aff48,inset 0 1px 0 #b0e5ff38}
+  .voice-write:hover{background:#b4efff10}
+ }
+}
+@keyframes mio-banner-arrive{from{opacity:.3;transform:translateY(10px) scale(.92)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes mio-banner-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes mio-banner-wave{from{transform:scaleY(.45);opacity:.5}to{transform:scaleY(1);opacity:1}}
+@keyframes mio-banner-light{from{background-position:100% 0}to{background-position:0 0}}
+@media(max-width:1150px){.mio-banner-wave{display:none}.voice-hero{gap:20px;padding:24px}.voice-orb{width:80px;height:90px}.voice-orb img{width:110px;height:110px}}
+@media(max-width:650px){.voice-hero{grid-template-columns:64px minmax(0,1fr);gap:20px 16px;padding:22px 18px}.voice-orb{width:64px;height:74px}.voice-orb img{width:88px;height:88px}.voice-copy h2{font-size:21px}.voice-eyebrow{font-size:8px;letter-spacing:1.4px}.voice-example{font-size:12px!important}.voice-example-label{font-size:9px}.voice-actions{gap:12px}.voice-start{font-size:14px;padding:12px}.voice-write{font-size:12px}.voice-orb::after{inset:-3px}}

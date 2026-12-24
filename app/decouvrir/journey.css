@@ -1,0 +1,286 @@
+/* Two scenes on the discovery page. All illustration colours stay local. */
+.mk-editorial.mk-product-story .mk-color-hero {
+  background:var(--tymio-secondary);
+  margin-inline:auto;
+  width:calc(100% - 32px);
+  padding:clamp(54px,5vw,84px) 5% 96px;
+  min-height:clamp(640px,47vw,740px);
+  grid-template-columns:1.04fr 1fr;
+  gap:3%;
+}
+.mk-editorial .mk-color-hero .mk-lead { max-width:42ch; font-size:clamp(16px,1.22vw,19px); }
+.mk-editorial .mk-color-hero h1 { letter-spacing:-.064em; line-height:1.06; }
+.mk-editorial .mk-color-hero .mk-hero-bottom { z-index:3; right:5%; }
+.mk-editorial :is(.mk-motion-toggle,.journey-planner) {
+  background:color-mix(in srgb,var(--tymio-raised) 93%,transparent);
+  color:var(--tymio-ink);
+  border:1px solid color-mix(in srgb,var(--tymio-accent) 24%,var(--tymio-surface));
+  box-shadow:0 12px 35px -16px var(--tymio-overlay),inset 0 1px #ffffff12;
+}
+.journey {
+  --slot:2;
+  --lake-sky:#78b6ee;
+  --lake-air:#ffe5c0;
+  --lake-far:#80afda;
+  --lake-mid:#508ac2;
+  --lake-ridge:#316795;
+  --lake-water:#91c8ef;
+  --lake-shine:#fff;
+  --lake-bank:#174477;
+  --lake-disc:#fffdec;
+  align-self:end;
+  justify-self:center;
+  width:100%;
+  max-width:480px;
+  min-width:0;
+}
+.dark .journey {
+  --lake-sky:#08142b;
+  --lake-air:#77b2ee;
+  --lake-far:#4876ac;
+  --lake-mid:#244d80;
+  --lake-ridge:#122e56;
+  --lake-water:#4b88c9;
+  --lake-bank:#061124;
+  --lake-disc:#e2f6ff;
+  --lake-shine:#c4eeff;
+}
+.journey[data-moment="0"] {
+  --slot:0;
+  --lake-air:#ffd9aa; --lake-disc:#fff8de; --lake-shine:#fff4d8;
+}
+.journey[data-moment="1"] {
+  --slot:1;
+  --lake-air:#a4ecff; --lake-disc:#fff; --lake-shine:#eaffff;
+}
+.journey-lake {
+  /* Manual selection and scroll share the same trajectory, including the reflection. */
+  --day:calc(var(--slot) * .5);
+  --sun-x:calc(47% + 19% * var(--day));
+  --sun-y:calc(21% - 30% * var(--day) + 28% * var(--day) * var(--day));
+  position:absolute;
+  inset:0 0 0 26%;
+  pointer-events:none;
+  overflow:hidden;
+  mask-image:linear-gradient(to right,transparent 6%,#0001 24%,black 47%);
+}
+.journey-lake::after {
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(transparent 48%,var(--tymio-secondary) 97%);
+}
+.journey-sky {
+  position:absolute;
+  inset:0;
+  background:linear-gradient(var(--lake-sky),transparent 37%) var(--lake-air);
+}
+.journey-moon {
+  position:absolute;
+  left:var(--sun-x);
+  top:var(--sun-y);
+  width:8.6%;
+  aspect-ratio:1;
+  translate:-50% -50%;
+  border-radius:50%;
+  background:var(--lake-disc);
+  box-shadow:0 0 26px #fff5;
+}
+.journey-moon::before {
+  content:"";
+  position:absolute;
+  inset:-190%;
+  background:radial-gradient(closest-side,var(--lake-disc),transparent);
+  opacity:.46;
+}
+.journey-lake svg { position:absolute; width:100%; height:100%; inset:0; }
+.journey-reflection { translate:var(--sun-x) 0; }
+.journey-stars { opacity:.45; }
+.dark .journey-stars { opacity:1; }
+.journey:not([data-moment="2"]) .journey-stars { opacity:.15; }
+.journey-comet { opacity:0; }
+.journey-boat { translate:calc(-4% + 16% * var(--day)) 0; }
+.journey-planner {
+  position:relative;
+  border-radius:var(--ui-radius-dialog);
+  padding:18px 20px;
+  font-variant-numeric:tabular-nums;
+  container:planner / inline-size;
+}
+.journey-planner header,.journey-appointment,.journey-hours button,.journey-appointment small { display:flex; align-items:center; gap:9px; }
+.journey-planner header { font-size:var(--ui-body); font-weight:650; }
+.journey-planner header svg,.journey-appointment small { color:var(--tymio-accent); }
+.journey-planner header small { margin-left:auto; font-size:var(--ui-caption); font-weight:500; color:var(--tymio-muted); }
+.journey-hours {
+  position:relative;
+  isolation:isolate;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  margin:14px 0;
+  background:var(--tymio-canvas);
+  border-radius:var(--ui-radius-menu);
+  padding:3px;
+  border:1px solid var(--tymio-line);
+}
+.journey-hours::before {
+  content:"";
+  position:absolute;
+  z-index:-1;
+  inset:3px auto 3px 3px;
+  width:calc((100% - 6px)/3);
+  translate:calc(100% * var(--slot)) 0;
+  background:var(--tymio-soft);
+  border:1px solid color-mix(in srgb,var(--tymio-accent) 46%,transparent);
+  border-radius:var(--ui-radius-small);
+}
+.journey-hours button {
+  justify-content:center;
+  border-radius:var(--ui-radius-small);
+  font-size:var(--ui-body);
+  font-weight:600;
+  min-height:40px;
+  color:var(--tymio-muted);
+  cursor:pointer;
+}
+.journey-hours button:is([aria-pressed=true],:hover) { color:var(--tymio-accent); }
+.journey-appointment { gap:16px; min-height:78px; }
+.journey-appointment .mio-companion { display:block; width:58px; height:72px; flex:none; }
+.journey-appointment small { font-size:var(--ui-caption); font-weight:600; gap:6px; }
+.journey-appointment strong { display:block; font-size:clamp(18px,5.5cqi,23px); letter-spacing:-.045em; line-height:1.3; margin:3px 0; }
+.journey-appointment p { margin:0; font-size:var(--ui-label); color:var(--tymio-muted); line-height:1.4; }
+@container planner (max-width:350px) {
+  .journey-hours button { font-size:var(--ui-label); min-height:42px; gap:4px; }
+  .journey-appointment { gap:10px; min-height:92px; }
+  .journey-appointment .mio-companion { width:42px; height:54px; }
+  .journey-appointment p { font-size:var(--ui-caption); }
+}
+@container planner (max-width:245px) {
+  .journey-hours button svg, .journey-planner header svg { display:none; }
+}
+
+@media (max-width:1100px) {
+  .mk-editorial.mk-product-story .mk-color-hero { padding-inline:4%; }
+  .mk-editorial .mk-color-hero .mk-lead { max-width:38ch; }
+  .mk-editorial .mk-color-hero h1 { font-size:4.7vw; }
+  .mk-editorial .mk-color-hero .mk-hero-bottom { left:4%; right:4%; }
+}
+@media (max-width:960px) {
+  .mk-editorial.mk-product-story .mk-color-hero {
+    grid-template-columns:minmax(0,1fr);
+    gap:0;
+    padding:38px 6% 82px;
+    justify-items:center;
+  }
+  .mk-editorial .mk-color-hero h1 { font-size:clamp(34px,8.35vw,58px); margin-bottom:16px; }
+  .mk-editorial .mk-color-hero .mk-lead { max-width:52ch; }
+  .mk-editorial .mk-color-hero .mk-hero-copy { width:100%; max-width:550px; }
+  .mk-editorial .mk-color-hero .mk-hero-bottom { left:6%; right:6%; }
+  .journey { position:relative; padding-top:clamp(250px,39vw,324px); max-width:540px; }
+  .journey-lake {
+    inset:0 auto auto 50%;
+    translate:-50% 0;
+    width:100vw;
+    height:clamp(470px,74vw,610px);
+    mask-image:linear-gradient(transparent,black 16%);
+  }
+  .journey-lake svg { width:132%; left:-28%; }
+  .journey-moon { left:calc(var(--sun-x) * 1.32 - 28%); width:10%; }
+}
+@media (max-width:560px) {
+  .mk-editorial.mk-product-story .mk-color-hero {
+    width:calc(100% - 20px);
+    padding:26px 16px 76px;
+  }
+  .mk-editorial .mk-color-hero .mk-lead {
+    font-size:15px;
+    line-height:1.55;
+  }
+  .mk-editorial .mk-color-hero .mk-hero-bottom { left:16px; right:16px; }
+  .mk-editorial .mk-color-hero .mk-hero-copy .mk-chapter-label { margin-bottom:18px; }
+  .mk-editorial .mk-color-hero .mk-account-note { margin:0; }
+  .mk-editorial .mk-color-hero .mk-hero-actions { margin:16px 0; gap:8px 12px; }
+  .mk-editorial .mk-color-hero .mk-text-link { min-height:40px; }
+  .journey-planner { padding:14px; }
+  .journey-hours { margin:10px 0; }
+  .journey-lake svg { width:170%; left:-50%; }
+  .journey-moon { left:calc(var(--sun-x) * 1.7 - 50%); width:15%; }
+}
+@media (max-width:375px) {
+  .mk-editorial .mk-color-hero h1 { font-size:8.45vw; }
+  .mk-editorial .mk-color-hero .mk-hero-actions { gap:4px; justify-content:space-between; }
+  .mk-editorial .mk-color-hero .mk-hero-actions :is(.mk-button,.mk-text-link) { font-size:var(--ui-caption); }
+}
+
+/* Let the page move naturally before and after the short pinned scene. */
+.journey-track { display:flow-root; }
+@media (prefers-reduced-motion:no-preference) {
+  .mk-editorial[data-user-motion] .journey-track::after {
+    content:"";
+    display:block;
+    height:clamp(240px,36svh,440px);
+  }
+  /* Keep only the distance already covered when pausing mid-scene. */
+  .mk-editorial[data-user-motion=paused] .journey-track::after {
+    height:var(--journey-consumed,0px);
+  }
+  .mk-editorial[data-user-motion] .journey-track .mk-color-hero {
+    position:sticky;
+    top:var(--journey-pin,0px);
+  }
+  .journey-lake[data-scrubbing] :is(.journey-boat,.journey-reflection) { transition:none; }
+  .journey-lake[data-scrubbing] .journey-moon { transition:background-color .55s; }
+}
+
+/* Ambient motion stays independent of the scroll position. */
+@keyframes tour-sail {
+  0%,100% { transform:translateX(-10px) rotate(-2deg); }
+  50% { transform:translate(12px,-3px) rotate(2deg); }
+}
+@keyframes tour-sparkle { 50% { opacity:.25; } }
+@keyframes tour-streak {
+  0%,69%,100% { opacity:0; transform:translate(806px,12px) rotate(-22deg); }
+  73% { opacity:1; }
+  82%,99% { opacity:0; transform:translate(558px,112px) rotate(-22deg); }
+}
+@keyframes tour-wave { 50% { transform:translate(8px,2px); opacity:.25; } }
+@media (prefers-reduced-motion:no-preference) {
+  .journey-hours::before { transition:translate var(--ui-layout) var(--ui-ease); }
+  .journey-hours button { transition:var(--ui-feedback),scale var(--ui-press) var(--ui-ease); }
+  .journey-hours button:active { scale:.96; }
+  .journey-appointment > div { animation:tymio-value var(--ui-layout) var(--ui-ease); }
+  .mk-editorial[data-user-motion=paused] .journey-appointment > div { animation:none; }
+  .journey-boat,.journey-reflection { transition:translate .95s var(--ui-ease); }
+  .journey-stars { transition:opacity .55s; }
+  .journey-sky { transition:background-color .85s ease; }
+  .journey-moon { transition:left .95s var(--ui-ease),top .95s var(--ui-ease),background-color .55s; }
+  .journey-sail { animation:tour-sail 8s ease-in-out infinite; }
+  .journey-ripples { animation:tour-wave 3.5s ease-in-out infinite; }
+  .journey-glints { animation:tour-sparkle 4s ease-in-out infinite; }
+  .journey-comet { animation:tour-streak 9s -5s linear infinite; }
+  .mk-editorial:not([data-user-motion=paused]) .journey-planner {
+    transform:perspective(1200px) rotateX(calc(var(--pointer-y,0)*-2deg)) rotateY(calc(var(--pointer-x,0)*3deg));
+    transition:transform var(--ui-layout) var(--ui-ease);
+  }
+  .mk-editorial .mk-color-hero[data-motion-visible=false] .journey-lake *,
+  .mk-editorial[data-user-motion=paused] .journey-lake * { animation-play-state:paused; }
+}
+
+/* The existing scroll controller only marks each illustration complete once. */
+@media (prefers-reduced-motion:no-preference) {
+  .mk-editorial[data-user-motion=running] .mk-outcome[data-reveal-progress="1"] :is(.mk-benefit-tasks i svg,.mk-benefit-group > div > span) {
+    animation:tymio-confirm var(--ui-confirm) var(--ui-settle);
+  }
+  .mk-editorial[data-user-motion=running] .mk-outcome[data-reveal-progress="1"] .mk-benefit-calendar b {
+    animation:tymio-value var(--ui-enter) var(--ui-ease);
+  }
+  .mk-editorial .mk-outcome .mk-benefit-calendar > span:last-child b { animation-delay:var(--ui-stagger); }
+  .mk-editorial :is(.mk-button,.mk-text-link,.mk-final-login) > svg {
+    transition:translate var(--ui-fast) var(--ui-ease);
+  }
+  .mk-editorial[data-user-motion=running] :is(.mk-button,.mk-text-link,.mk-final-login):is(:hover,:focus-visible) > svg {
+    translate:3px 0;
+  }
+  .mk-editorial[data-user-motion=running] :is(.mk-button,.mk-text-link):is(:hover,:focus-visible) > .lucide-arrow-up-right {
+    translate:2px -2px;
+  }
+}

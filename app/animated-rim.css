@@ -1,0 +1,25 @@
+/* A stationary edge also remains when motion is reduced or the effect is loading. */
+.mio-prompt-rim, .finder-rim, .workspace-search {
+  --rim-edge: #8db9fc;
+}
+.dark :is(.mio-prompt-rim, .finder-rim, .workspace-search) {
+  --rim-edge: #305889;
+}
+.field-beam {
+  z-index: 1;
+  --beam-stroke-opacity: 2;
+  --beam-inner-opacity: 1.25;
+  --beam-bloom-opacity: 1.4;
+  filter: hue-rotate(22deg) saturate(1.7) drop-shadow(0 0 6px #1475ff);
+}
+.dark .field-beam {
+  filter: hue-rotate(16deg) saturate(1.4) brightness(1.18) drop-shadow(0 0 7px #177bff);
+}
+@media (max-width: 1020px) {
+  .workspace-search .field-beam[data-beam]::after,
+  .workspace-search .field-beam[data-beam]::before,
+  .workspace-search .field-beam[data-beam] [data-beam-bloom] {
+    border-radius: 50%;
+    clip-path: circle(50%);
+  }
+}

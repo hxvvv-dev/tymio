@@ -1,0 +1,7 @@
+.offer-landscape { display:block; width:100%; height:auto; }
+@media (prefers-reduced-motion:no-preference) {
+  .offer-rider { transform:translate(calc(var(--journey,0) * 92px),calc(var(--journey,0) * 14px)); }
+  .offer-van { transform:translate(calc(var(--journey,0) * 100px),calc(var(--journey,0) * -4px)); }
+  .offer-clouds { transform:translateX(calc(var(--journey,0) * -62px)); }
+  .offer-sun { transform:translateY(calc(var(--journey,0) * 40px)); }
+}

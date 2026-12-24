@@ -1,0 +1,31 @@
+import assert from 'node:assert/strict';
+import {build} from 'esbuild';
+await build({entryPoints:['lib/mio-voice.ts'],outfile:'work/tests/mio-voice.mjs',bundle:true,platform:'node',format:'esm'});
+const {MioVoiceSession,microphoneLevel}=await import('../work/tests/mio-voice.mjs');
+assert.equal(microphoneLevel(new Uint8Array(256).fill(128)),0);assert.equal(microphoneLevel(new Uint8Array(256).fill(255)),1);
+assert(microphoneLevel(new Uint8Array([145,110]))>microphoneLevel(new Uint8Array([129,127])));
+let stopped=0,recognition,utterance;const states=[],levels=[],transcripts=[],errors=[];
+const stream=()=>({getTracks:()=>[{stop(){stopped++}}]});
+class Recognition {start(){recognition=this;this.onstart?.()}stop(){this.onend?.()}abort(){this.onend?.()}}
+globalThis.window={SpeechRecognition:Recognition,speechSynthesis:{cancel(){},speak(u){utterance=u;u.onstart?.()}}};
+globalThis.SpeechSynthesisUtterance=class{constructor(text){this.text=text}};
+Object.defineProperty(globalThis,'navigator',{configurable:true,value:{mediaDevices:{getUserMedia:async()=>stream()}}});
+const session=new MioVoiceSession({state:s=>states.push(s),level:l=>levels.push(l),transcript:(t,f)=>transcripts.push([t,f]),error:e=>errors.push(e)});
+await session.listen(false);assert.equal(states.at(-1),'listening');
+recognition.onresult({results:[Object.assign([{transcript:'mon programme demain'}],{isFinal:true})]});
+assert.deepEqual(transcripts,[['mon programme demain',true]]);assert.equal(states.at(-1),'thinking');assert.equal(stopped,1);
+session.speak('Bonjour');assert.equal(states.at(-1),'speaking');utterance.onboundary();assert.equal(levels.at(-1),.75);utterance.onend();assert.equal(states.at(-1),'idle');
+let resolveMic;navigator.mediaDevices.getUserMedia=()=>new Promise(r=>resolveMic=r);const pending=session.listen(false);session.cancel();resolveMic(stream());await pending;assert.equal(stopped,2);assert.equal(states.at(-1),'idle');
+navigator.mediaDevices.getUserMedia=async()=>{throw Object.assign(new Error('denied'),{name:'NotAllowedError'})};await session.listen(false);assert.match(errors.at(-1),/refusé/);assert.equal(states.at(-1),'idle');
+window.SpeechRecognition=undefined;await session.listen(false);assert.match(errors.at(-1),/indisponible/);assert.equal(states.at(-1),'idle');
+session.cancel();console.log('Mio : volume réel, transitions dictée/réponse, refus micro, navigateur incompatible et annulation pendant autorisation validés avec médias simulés.');
+// MediaRecorder fallback: transcription stays on the application's authenticated endpoint.
+let recorder,requestSignal;const before=transcripts.length;
+globalThis.MediaRecorder=class{state='inactive';mimeType='audio/webm';constructor(){recorder=this}start(){this.state='recording'}stop(){this.state='inactive';this.ondataavailable?.({data:new Blob(['fixture'])});this.onstop?.()}};
+navigator.mediaDevices.getUserMedia=async()=>stream();
+const originalFetch=globalThis.fetch;
+globalThis.fetch=async(url,options)=>{assert.equal(url,'/api/transcribe');assert.equal(options.method,'POST');assert(options.body instanceof FormData);return Response.json({text:'mon programme lundi'})};
+await session.listen(true);assert.equal(states.at(-1),'listening');session.stopListening();await new Promise(r=>setTimeout(r,0));assert.deepEqual(transcripts.at(-1),['mon programme lundi',true]);assert.equal(stopped,3);
+globalThis.fetch=async(url,options)=>{requestSignal=options.signal;return new Promise((resolve,reject)=>{requestSignal.addEventListener('abort',()=>reject(new Error('aborted')))})};
+await session.listen(true);session.stopListening();session.cancel();await new Promise(r=>setTimeout(r,0));assert.equal(requestSignal.aborted,true);assert.equal(transcripts.length,before+1);assert.equal(states.at(-1),'idle');globalThis.fetch=originalFetch;
+console.log('Mio : transcription de secours, arrêt du flux et annulation du réseau validés sans fournisseur réel.');

@@ -1,0 +1,53 @@
+/* One material system for the night theme. Solid surfaces are the fallback;
+   translucency is enabled only where the browser can diffuse the backdrop. */
+:root.dark {
+  --glass-canvas: var(--tymio-canvas);
+  --glass-selection: var(--tymio-nav-active);
+  --glass-button: var(--tymio-button);
+  --glass-surface: var(--tymio-surface);
+  --glass-raised: var(--tymio-raised);
+  --glass-inset: var(--tymio-secondary);
+  --glass-border: color-mix(in srgb, var(--tymio-line) 85%, transparent);
+  --glass-highlight: color-mix(in srgb, var(--tymio-ink) 14%, transparent);
+  --glass-tint: color-mix(in srgb, var(--tymio-accent) 4%, transparent);
+  --glass-shadow: 0 4px 16px var(--tymio-glow);
+  --glass-filter: none;
+  --glass-sheen: linear-gradient(135deg, rgb(147 197 253 / 1%), transparent 60%);
+}
+
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :root.dark {
+    --glass-surface: color-mix(in srgb, var(--tymio-surface) 86%, transparent);
+    --glass-raised: color-mix(in srgb, var(--tymio-raised) 90%, transparent);
+    --glass-inset: color-mix(in srgb, var(--tymio-canvas) 66%, transparent);
+    --glass-filter: blur(20px) saturate(100%);
+  }
+}
+
+/* The operating system's transparency setting takes priority over decoration. */
+@media (prefers-reduced-transparency: reduce) {
+  :root.dark {
+    --glass-surface: var(--tymio-surface);
+    --glass-raised: var(--tymio-raised);
+    --glass-inset: var(--tymio-secondary);
+    --glass-filter: none;
+    --glass-sheen: none;
+  }
+}
+
+@media (forced-colors: active) {
+  :root.dark {
+    --glass-surface: Canvas;
+    --glass-raised: Canvas;
+    --glass-inset: Canvas;
+    --glass-border: CanvasText;
+    --glass-highlight: CanvasText;
+    --glass-tint: transparent;
+    --glass-shadow: none;
+    --glass-filter: none;
+    --glass-sheen: none;
+    --glass-canvas: Canvas;
+    --glass-selection: Highlight;
+    --glass-button: ButtonFace;
+  }
+}

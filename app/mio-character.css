@@ -1,0 +1,72 @@
+/* Mio keeps the same pixel silhouette; the face and head move independently. */
+.mio-avatar .mio-head,.mio-avatar .mio-head-tilt{transform-origin:46px 82px}
+.mio-avatar .mio-face-look{transform:translate(var(--mio-look-x,0px),var(--mio-look-y,0px));transition:transform .18s ease-out}
+.mio-avatar .mio-eye-right{transform-origin:57px 58px}
+.mio-avatar .mio-mouth{transform-origin:48px 67px}
+.mio-avatar .mio-shadow{transform-origin:45px 108px}
+.mio-avatar .mio-listen-rings,.mio-avatar .mio-celebration{opacity:0;pointer-events:none}
+.mio-avatar .mio-celebration path{transform-box:fill-box;transform-origin:center}
+.mio-avatar .mio-listen-rings ellipse{transform-origin:46px 106px}
+.mio-avatar[data-state=speaking] .mio-mouth{animation:none;transform:scaleY(calc(.35 + var(--mio-level)*1.1));transition:transform .12s ease-out}
+.mio-avatar[data-state=speaking] .mio-rays{animation:none;fill-opacity:calc(.35 + var(--mio-level)*.65);transition:fill-opacity .12s}
+@media(prefers-reduced-motion:no-preference){
+ .mio-avatar[data-state=idle] .mio-character{animation:none}
+ .mio-avatar[data-state=idle] .mio-head{animation:none}
+ .mio-avatar[data-state=idle] .mio-shadow{animation:none}
+ .mio-avatar .mio-eyes{animation:mio-double-blink 7.5s infinite}
+ .mio-avatar[data-state=hover] .mio-character{animation:mio-hello .8s cubic-bezier(.2,.8,.3,1) both}
+ .mio-avatar[data-state=hover] .mio-head{animation:mio-head-hello 1.05s ease-in-out both}
+ .mio-avatar[data-state=hover] .mio-eye-right{animation:mio-wink .8s .2s ease-in-out both}
+ .mio-avatar[data-state=hover] .mio-eyes{animation:none}
+ .mio-avatar[data-state=hover] .mio-rays{animation:mio-spark-hello .7s ease-out both}
+ .mio-avatar[data-state=activating] .mio-head{animation:mio-attend .35s ease-out both}
+ .mio-avatar[data-state=listening] .mio-listen-rings{opacity:1}
+ .mio-avatar[data-state=listening] .mio-listen-rings ellipse{animation:mio-listen-ring 2.1s ease-out infinite}
+ .mio-avatar[data-state=listening] .mio-listen-rings ellipse+ellipse{animation-delay:1.05s}
+ .mio-avatar[data-state=listening] .mio-head{transform:rotate(-3deg);transition:transform .3s}
+ .mio-avatar[data-state=thinking] .mio-head{animation:mio-ponder 2.6s ease-in-out infinite}
+ .mio-avatar[data-state=thinking] .mio-forehead{animation:mio-status-light 1.8s ease-in-out infinite}
+ .mio-avatar[data-state=thinking] .mio-dots rect{animation:mio-thought-step 1.05s ease-in-out infinite}
+ .mio-avatar[data-state=speaking] .mio-head{transform:rotate(calc(var(--mio-level)*3deg));transition:transform .12s}
+ .mio-avatar[data-confirmed=true] .mio-character{animation:mio-celebrate .75s cubic-bezier(.2,.8,.3,1)}
+ .mio-avatar[data-confirmed=true] .mio-celebration{opacity:1}
+ .mio-avatar[data-confirmed=true] .mio-celebration path{animation:mio-confetti .85s calc(var(--spark-index)*60ms) ease-out both}
+ .mio-avatar[data-confirmed=true] .mio-check-stroke{stroke-dasharray:1;animation:mio-check-draw .4s .15s ease-out backwards}
+}
+@keyframes mio-soft-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-2.5px)}}
+@keyframes mio-curious{0%,30%,68%,100%{transform:rotate(0)}42%,54%{transform:rotate(-2deg)}}
+@keyframes mio-ground{0%,100%{transform:scaleX(1);opacity:.2}50%{transform:scaleX(.88);opacity:.13}}
+@keyframes mio-double-blink{0%,38%,42%,46%,100%{transform:scaleY(1)}40%,44%{transform:scaleY(.12)}}
+@keyframes mio-hello{0%,100%{transform:translateY(0)}35%{transform:translateY(-6px) scale(1.03,.98)}65%{transform:translateY(1px) scale(.99,1.02)}}
+@keyframes mio-head-hello{0%,100%{transform:rotate(0)}30%{transform:rotate(-7deg)}60%{transform:rotate(4deg)}}
+@keyframes mio-wink{0%,25%,75%,100%{transform:scaleY(1)}40%,60%{transform:scaleY(.15)}}
+@keyframes mio-spark-hello{from{fill-opacity:0;translate:-3px 3px}50%{fill-opacity:1}to{fill-opacity:.8;translate:0 0}}
+@keyframes mio-attend{from{transform:translateY(2px) scaleY(.97)}to{transform:translateY(-1px)}}
+@keyframes mio-listen-ring{from{transform:scale(.75);opacity:.55}to{transform:scale(1.4);opacity:0}}
+@keyframes mio-ponder{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg) translateY(-1px)}}
+@keyframes mio-status-light{0%,100%{fill:#3475df}50%{fill:#73e3ff}}
+@keyframes mio-thought-step{0%,60%,100%{transform:translateY(0);opacity:.45}30%{transform:translateY(-4px);opacity:1}}
+@keyframes mio-celebrate{0%,100%{transform:translateY(0) rotate(0)}35%{transform:translateY(-7px) rotate(-4deg)}65%{transform:translateY(1px) rotate(3deg)}}
+@keyframes mio-confetti{0%{opacity:0;transform:translateY(8px) scale(.3)}35%{opacity:1;transform:translateY(-4px) scale(1)}100%{opacity:0;transform:translateY(-14px) scale(.6)}}
+@keyframes mio-check-draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+/* Respect motion preferences for live audio geometry too, not only keyframes. */
+@media(prefers-reduced-motion:reduce){
+ .mio-avatar,.mio-avatar *{animation:none!important;transition:none!important}
+ .mio-avatar :is(.mio-character,.mio-head,.mio-face-look,.mio-mouth,.mio-eye-right){transform:none!important}
+ .mio-avatar .mio-wave rect{y:51px;height:12px}
+ .mio-avatar .mio-listen-rings,.mio-avatar .mio-celebration{display:none}
+ .mio-avatar[data-state=listening],.mio-avatar[data-state=speaking]{filter:drop-shadow(0 3px 6px #25e3ee44)}
+ .mio-avatar[data-state=speaking] .mio-rays{fill-opacity:1}
+}
+html[data-motion-paused=true] .mio-avatar *{animation-play-state:paused!important}
+
+/* Preserve the dimensions reserved for Mio in each existing page. */
+.mk-scene-mio>.mio-companion{width:148px;height:180px;background:none;border:0;padding:0;transform:none;flex:none}
+.mio-hero-portrait>.mio-companion{position:relative;z-index:1;width:220px;height:220px;flex:none}
+.workspace-mio-avatar>.mio-companion{position:relative;inset:auto;width:58px;height:68px;border:0;border-radius:0;transform:none}
+.mk-mio-example-label>.mio-companion{width:45px;height:54px;flex:none}
+.mk-invite-orb>.mio-companion{width:46%;height:58%;letter-spacing:normal;margin:0}
+@media(max-width:1100px){.mk-scene-mio>.mio-companion{width:115px;height:140px}}
+@media(max-width:767px){.mio-hero-portrait>.mio-companion{width:155px;height:155px}}
+@media(max-width:480px){.mk-scene-mio>.mio-companion{width:93px;height:113px}.workspace-mio-avatar>.mio-companion{width:43px;height:54px}}
+.mk-app-content .mio-hero-portrait>.mio-companion{width:100px;height:115px}

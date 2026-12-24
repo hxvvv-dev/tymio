@@ -1,0 +1,228 @@
+.mk-editorial {
+  --mk-precision-line: color-mix(in srgb, var(--mk-coral) 25%, var(--mk-line));
+  --mk-editorial-accent: color-mix(in srgb, var(--mk-violet) 65%, var(--mk-ink));
+  --mk-editorial-ease: cubic-bezier(.22, .8, .24, 1);
+}
+
+.mk-editorial .mk-chapter-label {
+  display: flex;
+  align-items: center;
+  gap: .8rem;
+  font-size: .72rem;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.mk-editorial .mk-chapter-label .mk-chapter-number {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 2.25rem;
+  height: 2.25rem;
+  margin: 0;
+  border: 1px solid var(--mk-precision-line);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--mk-card) 58%, transparent);
+  color: var(--mk-editorial-accent);
+  box-shadow: none;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+}
+
+.mk-editorial .mk-chapter-label::after {
+  content: '';
+  flex: 0 1 4.5rem;
+  height: 1px;
+  background: linear-gradient(90deg, var(--mk-coral), transparent);
+  transform-origin: left;
+}
+
+.mk-editorial .mk-color-hero {
+  position: relative;
+  isolation: isolate;
+  border: 1px solid var(--mk-precision-line);
+  border-radius: clamp(1.5rem, 3vw, 3rem);
+  background:
+    radial-gradient(ellipse at 78% 36%, color-mix(in srgb, var(--mk-sun) 24%, transparent), transparent 53%),
+    linear-gradient(120deg, var(--mk-card), var(--mk-soft) 68%, var(--mk-paper));
+  box-shadow: 0 18px 60px color-mix(in srgb, var(--mk-violet) 10%, transparent);
+}
+
+.mk-editorial .mk-color-hero::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background-image: linear-gradient(var(--mk-precision-line) 1px, transparent 1px), linear-gradient(90deg, var(--mk-precision-line) 1px, transparent 1px);
+  background-size: 38px 38px;
+  opacity: .36;
+  mask-image: radial-gradient(ellipse at 68% 55%, #000 8%, transparent 76%);
+  pointer-events: none;
+}
+
+.mk-editorial .mk-color-hero h1 {
+  font-size: clamp(2.8rem, 5.35vw, 5.4rem);
+  font-weight: var(--type-display-weight);
+  line-height: 1.03;
+  letter-spacing: var(--type-display-tracking);
+  text-wrap: balance;
+}
+
+.mk-editorial .mk-color-hero h1 em,
+.mk-editorial .mk-pricing-intro h2 em {
+  color: var(--mk-editorial-accent);
+  font-style: normal;
+}
+
+.mk-editorial .mk-color-hero .mk-lead {
+  font-size: clamp(1rem, 1.25vw, 1.125rem);
+  line-height: 1.55;
+  letter-spacing: var(--type-body-tracking);
+}
+
+.mk-editorial .mk-section-head h2,
+.mk-editorial .mk-mio-statement h2,
+.mk-editorial .mk-faq h2,
+.mk-editorial .mk-guided-heading h2,
+.mk-editorial .mk-final-invite h2,
+.mk-editorial .mk-confidence h2 {
+  font-weight: var(--type-display-weight);
+  letter-spacing: var(--type-display-tracking);
+  text-wrap: balance;
+}
+
+.mk-editorial .mk-outcome-grid {
+  gap: clamp(.85rem, 2vw, 1.65rem);
+}
+
+.mk-editorial .mk-outcome {
+  border-color: var(--mk-precision-line);
+  border-radius: clamp(1.2rem, 2.6vw, 2rem);
+  background: linear-gradient(155deg, var(--mk-card) 38%, var(--mk-soft));
+}
+
+.mk-editorial .mk-outcome-top {
+  padding-bottom: .85rem;
+  border-bottom: 1px solid var(--mk-precision-line);
+}
+
+.mk-editorial .mk-pricing {
+  border-top: 0;
+  scroll-margin-top: 28px;
+}
+
+.mk-editorial .mk-pricing-intro {
+  position: relative;
+  align-items: end;
+  padding-block: clamp(1.45rem, 3vw, 2.55rem) clamp(1.2rem, 2vw, 1.75rem);
+  margin-bottom: clamp(1.3rem, 2vw, 1.7rem);
+  border-top: 1px solid var(--mk-precision-line);
+}
+
+.mk-editorial .mk-pricing-intro::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: 0;
+  width: min(44%, 18rem);
+  height: 3px;
+  border-radius: 99px;
+  background: linear-gradient(90deg, var(--mk-violet), var(--mk-sun));
+  transform-origin: left;
+}
+
+.mk-editorial .mk-pricing-intro h2 {
+  margin: 0;
+  font-size: clamp(3rem, 6.35vw, 6rem);
+  font-weight: var(--type-display-weight);
+  letter-spacing: var(--type-display-tracking);
+  line-height: 1.02;
+}
+
+.mk-editorial .mk-pricing .mk-pricing-intro > p:not(.mk-eyebrow) {
+  max-width: 34ch;
+  padding-inline-start: 1rem;
+  border-inline-start: 2px solid var(--mk-precision-line);
+  font-size: clamp(.94rem, 1.25vw, 1.08rem);
+}
+
+.mk-editorial .mk-faq details {
+  border-color: var(--mk-precision-line);
+}
+
+.mk-editorial .mk-faq summary svg {
+  flex: none;
+  transition: transform var(--ui-enter) var(--ui-ease);
+}
+
+.mk-editorial .mk-faq details[open] summary svg {
+  transform: rotate(180deg);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mk-editorial[data-user-motion='running']::before {
+    content: '';
+    position: fixed;
+    z-index: 80;
+    inset: 0 0 auto;
+    height: 3px;
+    background: linear-gradient(90deg, var(--mk-violet), var(--mk-sun));
+    transform: scaleX(var(--page-progress, 0));
+    transform-origin: left;
+    pointer-events: none;
+  }
+
+  .mk-editorial[data-user-motion='running'] [data-scroll-title] {
+    -webkit-text-stroke: calc(var(--title-presence, 0) * .45px) currentColor;
+  }
+
+  .mk-editorial[data-user-motion='running'] .mk-outcome {
+    translate: 0 calc((1 - var(--reveal-progress, 1)) * 34px);
+    transition: translate var(--ui-enter) var(--ui-ease);
+  }
+
+  .mk-editorial:not([data-user-motion='paused']) [data-reveal] .mk-chapter-label::after,
+  .mk-editorial:not([data-user-motion='paused']) .mk-pricing-intro::before {
+    transform: scaleX(calc(.25 + .75 * var(--reveal-progress, 1)));
+    transition: transform var(--ui-enter) var(--ui-ease);
+  }
+
+  .mk-editorial:not([data-user-motion='paused']) .mk-hero-copy [data-entry='eyebrow']::after {
+    animation: mk-editorial-rule var(--ui-enter) 24ms var(--mk-editorial-ease) both;
+  }
+}
+
+@keyframes mk-editorial-rule {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+.mk-editorial[data-user-motion='paused'] .mk-faq summary svg {
+  transition: none;
+}
+
+@media (max-width: 800px) {
+  .mk-editorial .mk-color-hero h1 {
+    font-size: clamp(2.65rem, 8vw, 4.5rem);
+  }
+
+  .mk-editorial .mk-pricing-intro h2 {
+    font-size: clamp(2.85rem, 9vw, 4.5rem);
+  }
+}
+
+@media (max-width: 480px) {
+  .mk-editorial .mk-chapter-label {
+    gap: .55rem;
+    letter-spacing: .09em !important;
+  }
+
+  .mk-editorial .mk-chapter-label .mk-chapter-number {
+    width: 1.7rem;
+    height: 1.7rem;
+  }
+
+  .mk-editorial .mk-color-hero h1 {
+    font-size: clamp(2.35rem, 9.2vw, 3.4rem);
+  }
+}

@@ -1,0 +1,14 @@
+import {supabaseDataEnabled,supabaseCommand} from '@/lib/supabase/data';
+import {z} from 'zod';
+import {guard,db,ApiError,userItems,role,saveItem} from '@/lib/tempo-server';
+import {dailyState} from '@/lib/daily-server';
+const day=z.string().regex(/^\d{4}-\d{2}-\d{2}$/).refine(s=>{const d=new Date(s+'T12:00:00Z');return Number.isFinite(d.getTime())&&d.toISOString().slice(0,10)===s;});
+const body=z.discriminatedUnion('action',[
+ z.object({action:z.literal('add'),title:z.string().trim().min(1).max(180)}),
+ z.object({action:z.literal('update'),id:z.string().max(160),version:z.number().int().positive(),title:z.string().trim().min(1).max(180).optional(),day:day.optional(),done:z.boolean().optional()}),
+ z.object({action:z.literal('reorganize')})]);
+export async function GET(req:Request){return guard(req,u=>dailyState(u.userId));}
+export async function POST(req:Request){return guard(req,async u=>{const b=body.parse(await req.json()),state=await dailyState(u.userId);if(supabaseDataEnabled()){await supabaseCommand('daily_'+b.action,b);return dailyState(u.userId);}if(b.action==='add'){const id=crypto.randomUUID();await db().prepare("INSERT INTO daily_entries(id,user_id,source_kind,source_id,source_key,title,day,edited) VALUES(?,?,'manual',?,?,?, ?,1)").bind(id,u.userId,id,'manual:'+id,b.title,state.day).run();}else if(b.action==='update'){const entry=state.entries.find(x=>x.id===b.id);if(!entry)throw new ApiError(404,'Élément indisponible dans votre journée.');if(entry.version!==b.version)throw new ApiError(409,'Cet élément a changé. Actualisez votre journée.');if(b.day&&b.day<state.day)throw new ApiError(400,'Choisissez aujourd’hui ou une date future.');
+ // Only an owner can write through to a source task. Shared appointments remain personal checklist decisions.
+ if(entry.source_kind==='task'){const source=(await userItems(u.userId)).find(i=>i.id===entry.source_id);if(source&&source.repeat==='none'&&await role(u.userId,source.calendarId)==='owner'){await saveItem(u.userId,{...source,title:b.title??source.title,status:b.done===undefined?source.status:b.done?'done':'todo',due:b.day??source.due,...(b.day?{start:null,end:null}: {})});}}
+ const r=await db().prepare('UPDATE daily_entries SET title=?,day=?,done=?,edited=1,version=version+1 WHERE id=? AND user_id=? AND version=?').bind(b.title??entry.title,b.day??entry.day,b.done===undefined?entry.done:Number(b.done),b.id,u.userId,b.version).run();if(!r.meta.changes)throw new ApiError(409,'Cet élément a changé. Actualisez le calendrier avant de réessayer.');}else{await db().prepare("UPDATE daily_entries SET rank=CASE WHEN source_kind='event' THEN 10 WHEN priority='high' THEN 0 WHEN source_kind='document' THEN 20 ELSE 30 END,edited=1,version=version+1 WHERE user_id=? AND day=?").bind(u.userId,state.day).run();}return dailyState(u.userId);});}

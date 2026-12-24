@@ -1,0 +1,33 @@
+/* A short, calm rhythm across Tymio. No scroll interception or looping effects. */
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+  :where(.btn, .icon-btn, .text-btn, .theme-toggle, .nav-item, .group-tabs button) {
+    transition: background-color var(--ui-fast) var(--ui-ease), border-color var(--ui-fast) var(--ui-ease),
+      color var(--ui-fast) var(--ui-ease), box-shadow var(--ui-fast) var(--ui-ease), transform var(--ui-fast) var(--ui-ease);
+  }
+  :where(.team-tile, .group-action-card, .feature-grid > article, .mail-card, .settings-card) {
+    transition: border-color var(--ui-enter) var(--ui-ease), box-shadow var(--ui-enter) var(--ui-ease);
+  }
+  :where(input, textarea, select) {
+    transition: border-color var(--ui-fast) var(--ui-ease), box-shadow var(--ui-fast) var(--ui-ease);
+  }
+  :where(.btn, .icon-btn, .theme-toggle):active:not(:disabled) { transform: scale(.97); }
+  @media (hover: hover) and (pointer: fine) {
+    :where(.btn, .theme-toggle):hover:not(:disabled) { background-color: var(--accent); }
+    :where(.team-tile, .feature-grid > article, .mail-card):hover {
+      border-color: var(--ring);
+      box-shadow: var(--tymio-shadow);
+    }
+    .landing-nav a:not(.btn), .landing-footer a { transition: color var(--ui-fast) var(--ui-ease); }
+    .landing-nav a:not(.btn):hover, .landing-footer a:hover { color: var(--primary); }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html, body, * { scroll-behavior: auto !important; }
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0s !important;
+    animation-delay: 0s !important;
+  }
+}

@@ -1,0 +1,127 @@
+/* The Business dock shares Tymio's existing palette and glass material. */
+.biz-app.biz-dock-layout {
+  grid-template-columns: 284px minmax(0, 1fr);
+  transition: grid-template-columns var(--ui-enter) var(--ui-ease);
+}
+.biz-app.biz-dock-layout .biz-sidebar.biz-dock {
+  top: 12px;
+  height: calc(100dvh - 24px);
+  min-width: 0;
+  margin: 12px;
+  padding: 12px 10px 10px;
+  border: 1px solid var(--tymio-nav-line);
+  border-radius: var(--ui-section);
+  background: linear-gradient(150deg,var(--tymio-surface),var(--tymio-nav-bg));
+  box-shadow: var(--tymio-shadow);
+  -webkit-backdrop-filter: var(--glass-filter);
+  backdrop-filter: var(--glass-filter);
+  scrollbar-width: thin;
+  overflow-x: hidden;
+}
+.dark .biz-app.biz-dock-layout .biz-sidebar.biz-dock {
+  border-color: var(--glass-border);
+  background: var(--tymio-secondary);
+  box-shadow: var(--glass-shadow);
+}
+.biz-dock-header { display: flex; align-items: center; gap: 8px; min-height: 48px; margin-bottom: 14px; }
+.biz-app .biz-dock .biz-brand { flex: 1; min-width: 0; gap: 9px; padding: 0 6px; margin: 0; }
+.biz-app .biz-dock .biz-brand img { width: 27px; height: 34px; flex: none; }
+.biz-app .biz-dock .biz-brand strong { font-size: 27px; letter-spacing: -.055em; font-weight: 750; }
+.biz-app .biz-dock .biz-brand span { margin-top: 3px; font-size: 11px; line-height: 1.2; }
+.biz-dock-toggle {
+  display: grid; place-items: center; flex: none; width: 44px; height: 44px;
+  border: 1px solid var(--tymio-nav-line); border-radius: 50%;
+  background: color-mix(in srgb, var(--tymio-nav-hover) 65%, transparent); color: var(--tymio-nav-ink);
+  box-shadow: inset 0 1px 0 var(--glass-highlight);
+  transition: background 180ms, border-color 180ms;
+}
+.biz-dock-toggle:hover { background: var(--tymio-nav-active); border-color: var(--tymio-nav-accent); }
+.biz-dock-toggle svg { transition: transform var(--ui-enter) var(--ui-ease); }
+.biz-app .biz-dock .biz-dock-mio {
+  display: flex; align-items: center; gap: 10px; min-height: 60px; width: 100%; padding: 8px;
+  color: var(--tymio-nav-ink); background: linear-gradient(115deg, color-mix(in srgb, var(--tymio-nav-accent) 9%, transparent), transparent), var(--tymio-nav-hover);
+  border: 1px solid var(--tymio-nav-line); border-radius: 17px; text-align: left;
+  box-shadow: inset 0 1px 0 var(--glass-highlight);
+  transition: background 180ms, border-color 180ms;
+}
+.biz-app .biz-dock .biz-dock-mio:hover,
+.biz-app .biz-dock .biz-dock-mio[aria-current=page] { background: var(--tymio-nav-active); border-color: var(--tymio-nav-accent); }
+.biz-dock-mio-orb { display: grid; place-items: center; width: 38px; height: 40px; flex: none; }
+.biz-dock-mio-orb img { display: block; width: 26px; height: 32px; object-fit: contain; transition: transform 180ms; }
+.biz-dock-mio:hover .biz-dock-mio-orb img { transform: translateY(-2px); }
+.biz-dock-mio .biz-dock-copy { flex: 1; }
+.biz-dock-mio strong { display: block; font-size: 13px; font-weight: 650; white-space: nowrap; }
+.biz-dock-mio small { display: block; color: var(--tymio-nav-muted); font-size: 11px; white-space: nowrap; }
+.biz-dock-mio-spark { color: var(--tymio-nav-accent); }
+.biz-app .biz-dock .biz-company-switch { margin: 12px 0 18px; padding: 8px; min-height: 54px; gap: 10px; border-radius: 15px; }
+.biz-app .biz-dock .biz-company-icon { width: 36px; height: 36px; border-radius: 11px; }
+.biz-app .biz-dock .biz-company-switch strong { font-size: 12px; }
+.biz-app .biz-dock .biz-company-switch small { font-size: 11px; }
+.biz-app .biz-dock .biz-nav-label { margin: 0 12px 10px; font-size: 10px; letter-spacing: .1em; text-transform: uppercase; font-weight: 600; white-space: nowrap; }
+.biz-app .biz-dock .biz-nav { gap: 4px; }
+.biz-app .biz-dock .biz-nav button {
+  min-height: 44px; padding: 10px 12px; gap: 12px; font-size: 13px; border-radius: 13px;
+  color: var(--tymio-nav-ink); white-space: nowrap; overflow: visible;
+}
+.biz-app .biz-dock .biz-nav button > svg { width: 19px; height: 19px; transition: transform 180ms; }
+.biz-app .biz-dock .biz-nav button:hover > svg { transform: scale(1.09); }
+.biz-app .biz-dock .biz-nav button[aria-current=page] { box-shadow: inset 0 1px 0 var(--glass-highlight); }
+.biz-app .biz-dock .biz-nav .biz-nav-mobile-mio { display: none; }
+.biz-app .biz-dock .biz-nav .biz-nav-management:not(.biz-nav-management + .biz-nav-management) { margin-top: 16px; }
+.biz-app .biz-dock .biz-nav .biz-nav-management:not(.biz-nav-management + .biz-nav-management)::after { content: ''; position: absolute; top: -10px; inset-inline: 10px; height: 1px; background: var(--tymio-nav-line); }
+.biz-app .biz-dock .biz-nav-count { font-size: 10px; min-width: 20px; line-height: 20px; border-radius: 7px; }
+.biz-app .biz-dock .biz-side-footer { margin-top: auto; padding: 15px 0 0; }
+.biz-app .biz-dock .biz-sidebar-note { padding: 12px 8px; gap: 8px; margin: 0 0 6px; border-bottom: 0; border-top: 1px solid var(--tymio-nav-line); white-space: nowrap; }
+.biz-app .biz-dock .biz-sidebar-note p { font-size: 11px; }
+.biz-app .biz-dock .biz-personal-link { min-height: 44px; padding: 10px 12px; border-radius: 13px; gap: 12px; font-size: 12px; white-space: nowrap; }
+.biz-app .biz-dock .biz-personal-link svg { flex: none; }
+.biz-app .biz-dock .biz-personal-link:hover { background: var(--tymio-nav-hover); }
+.biz-dock-copy { min-width: 0; opacity: 1; transition: opacity 140ms; }
+
+@media (min-width: 781px) {
+  .biz-app.biz-dock-layout[data-sidebar-state=collapsed] { grid-template-columns: 88px minmax(0, 1fr); }
+  .biz-app.biz-dock-layout[data-sidebar-state=collapsed] .biz-sidebar.biz-dock { padding: 10px 9px; border-radius: 26px; }
+  .biz-dock-layout[data-sidebar-state=collapsed] .biz-dock-header { justify-content: center; margin-bottom: 12px; }
+  .biz-dock-layout[data-sidebar-state=collapsed] .biz-dock-toggle svg { transform: rotate(180deg); }
+  .biz-app.biz-dock-layout[data-sidebar-state=collapsed] .biz-dock :is(.biz-brand,.biz-dock-copy,.biz-nav-label,.biz-sidebar-note,.biz-dock-mio-spark) { display: none; }
+  .biz-app.biz-dock-layout[data-sidebar-state=collapsed] .biz-dock .biz-dock-mio { width: 44px; min-height: 48px; padding: 0; justify-content: center; border-radius: 16px; }
+  .biz-app.biz-dock-layout[data-sidebar-state=collapsed] .biz-dock .biz-company-switch { width: 44px; min-height: 44px; padding: 0; justify-content: center; background: transparent; border-color: transparent; margin: 12px 0 22px; box-shadow: none; }
+  .biz-app.biz-dock-layout[data-sidebar-state=collapsed] .biz-dock .biz-company-switch > svg { display: none; }
+  .biz-app.biz-dock-layout[data-sidebar-state=collapsed] .biz-dock .biz-company-icon { background: transparent; border: 0; width: 44px; height: 44px; }
+  .biz-app.biz-dock-layout[data-sidebar-state=collapsed] .biz-dock .biz-company-switch:hover { background: var(--tymio-nav-hover); border-color: var(--tymio-nav-line); }
+  .biz-app.biz-dock-layout[data-sidebar-state=collapsed] .biz-dock :is(.biz-nav button,.biz-personal-link) { width: 44px; min-height: 44px; padding: 0; justify-content: center; gap: 0; }
+  .biz-app.biz-dock-layout[data-sidebar-state=collapsed] .biz-dock .biz-nav-count { position: absolute; top: 1px; right: 0; min-width: 16px; line-height: 16px; font-size: 9px; border: 1px solid var(--tymio-nav-line); }
+  .biz-app.biz-dock-layout[data-sidebar-state=collapsed] .biz-side-footer { padding-top: 14px; }
+  .biz-app.biz-dock-layout[data-sidebar-state=collapsed] .biz-personal-link { border-top: 1px solid var(--tymio-nav-line); }
+}
+
+@media (max-width: 780px) {
+  .biz-app.biz-dock-layout { display: block; }
+  .biz-app.biz-dock-layout .biz-sidebar.biz-dock { position: relative; top: auto; height: auto; margin: 10px; padding: 16px 14px 0; border-radius: 23px; overflow: visible; }
+  .biz-dock-header { display: inline-flex; vertical-align: middle; width: 132px; margin: 0 8px 0 0; }
+  .biz-app .biz-dock .biz-brand { padding: 0; }
+  .biz-app .biz-dock .biz-brand strong { font-size: 27px; }
+  .biz-app .biz-dock .biz-brand span { font-size: 11px; }
+  .biz-dock-toggle,
+  .biz-app .biz-dock .biz-dock-mio { display: none; }
+  .biz-app .biz-dock .biz-company-switch { display: inline-flex; vertical-align: middle; width: calc(100% - 144px); max-width: none; margin: 0; min-height: 48px; }
+  .biz-app .biz-dock .biz-company-icon { display: none; }
+  .biz-app .biz-dock .biz-nav-label { display: none; }
+  .biz-app .biz-dock .biz-nav { display: flex; gap: 5px; margin-top: 8px; padding: 12px 0; }
+  .biz-app .biz-dock .biz-nav button { flex: none; width: auto; min-height: 44px; padding: 10px 12px; }
+  .biz-app .biz-dock .biz-nav .biz-nav-mobile-mio { display: flex; }
+  .biz-app .biz-dock .biz-nav .biz-nav-management:not(.biz-nav-management + .biz-nav-management) { margin-top: 0; }
+  .biz-app .biz-dock .biz-nav .biz-nav-management::after { display: none; }
+  .biz-app .biz-dock .biz-side-footer { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .biz-app.biz-dock-layout,
+  .biz-dock *,
+  .biz-dock *::before,
+  .biz-dock *::after { transition: none !important; animation: none !important; }
+  .biz-app .biz-dock .biz-nav button:hover > svg,
+  .biz-dock-mio:hover .biz-dock-mio-orb img { transform: none; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .biz-app.biz-dock-layout .biz-sidebar.biz-dock { background: var(--tymio-nav-bg); -webkit-backdrop-filter: none; backdrop-filter: none; }
+}

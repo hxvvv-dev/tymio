@@ -1,0 +1,50 @@
+/* Keep native disclosure semantics, with a shared, quiet opening rhythm. */
+.tempo-shell .calendar-filters { gap: 0; }
+.tempo-shell .calendar-filters summary {
+  min-height: 44px;
+  padding: 10px;
+  border-radius: 10px;
+  font-size: 10px;
+  letter-spacing: 1.1px;
+  transition: background-color var(--ui-fast) ease, color var(--ui-fast) ease;
+}
+.tempo-shell .calendar-filters[open] summary { color: var(--foreground); }
+/* Earlier rules used both transform and rotate, turning the chevron twice. */
+.tempo-shell .calendar-filters summary svg,
+.tempo-shell .calendar-filters[open] summary svg { transform: none; rotate: 0deg; }
+.tempo-shell .calendar-filters[open] summary svg { rotate: 90deg; }
+.tempo-shell .calendar-filters .calendar-label { min-height: 38px; border-radius: 9px; }
+.enterprise-breakdown {
+  padding: 6px 12px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--muted) 55%, var(--card));
+}
+.enterprise-breakdown summary { min-height: 44px; line-height: 1.5; }
+.enterprise-breakdown[open] { border-color: color-mix(in srgb, var(--primary) 25%, var(--border)); }
+.enterprise-breakdown > :not(summary) { margin-inline: 2px; }
+.enterprise-breakdown ul { padding-top: 7px; }
+.mk-product-story .mk-film-showcase .promo-transcript summary { min-height: 44px; list-style: none; }
+.mk-product-story .mk-faq summary svg { width: 28px; height: 28px; padding: 5px; border: 1px solid var(--mk-line); border-radius: 50%; background: var(--mk-card); }
+.mk-product-story .mk-faq details[open] summary svg { color: var(--story-accent); background: var(--mk-soft); }
+:is(.calendar-filters,.enterprise-breakdown,.promo-transcript) > summary { cursor: pointer; }
+:is(.calendar-filters,.enterprise-breakdown,.promo-transcript) > summary:focus-visible { outline: 2px solid var(--ring); outline-offset: 3px; border-radius: 9px; }
+@media (hover: hover) {
+  .tempo-shell .calendar-filters summary:hover { background: var(--accent); color: var(--foreground); }
+  .enterprise-breakdown summary:hover { color: var(--primary); }
+}
+@supports (interpolate-size: allow-keywords) and selector(details::details-content) {
+  :is(.calendar-filters,.enterprise-breakdown,.promo-transcript) { interpolate-size: allow-keywords; }
+  :is(.calendar-filters,.enterprise-breakdown,.promo-transcript)::details-content {
+    block-size: 0;
+    opacity: 0;
+    overflow: clip;
+    transition: block-size var(--ui-enter) var(--ui-ease), opacity var(--ui-fast) ease, content-visibility var(--ui-enter) allow-discrete;
+  }
+  :is(.calendar-filters,.enterprise-breakdown,.promo-transcript)[open]::details-content { block-size: auto; opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  :is(.calendar-filters,.enterprise-breakdown,.promo-transcript)::details-content,
+  .tempo-shell .calendar-filters summary, .tempo-shell .calendar-filters summary svg { transition: none; }
+}
+.marketing-page[data-user-motion="paused"] :is(.enterprise-breakdown,.promo-transcript)::details-content { transition: none; }

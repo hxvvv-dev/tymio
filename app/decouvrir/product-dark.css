@@ -1,0 +1,67 @@
+/* Keep the embedded previews readable on the same surfaces as the application. */
+.dark .mk-color-story .mk-outcomes {
+  .mk-benefit-calendar small { color: var(--tymio-muted); }
+  .mk-benefit-tasks i { border-color: var(--tymio-input); }
+  .mk-benefit-tasks > span:first-child :is(i, small) { color: var(--tymio-success); }
+  .mk-benefit-tasks > span:nth-child(2) small { color: var(--tymio-warning); }
+}
+
+.dark .mk-color-story .mk-guided-demo {
+  .mk-guided-stage-label i { background: var(--tymio-accent); box-shadow: none; }
+  .mk-app-preview, .mk-app-framebar { background: var(--tymio-surface); }
+  .mk-app-framebar i { background: var(--tymio-input); }
+  .mk-app-framebar a { color: var(--tymio-accent); }
+  .mk-app-main, .mk-app-content { background: var(--tymio-canvas); }
+  .mk-app-content .item-list .priority { color: var(--tymio-warning); }
+  .mk-app-nav .nav-item[aria-pressed=true] {
+    color: var(--tymio-accent);
+    background: var(--tymio-raised);
+    box-shadow: inset 2px 0 var(--tymio-accent);
+  }
+}
+
+.dark .mk-color-story .mk-scroll-story {
+  --story-voice: #4ce6db;
+  --story-planning: #79baff;
+  --story-files: #7de3b4;
+  --mk-coral: var(--story-voice);
+
+  .mk-story-step:nth-of-type(2), &[data-story-step='1'] .mk-story-stage {
+    --mk-coral: var(--story-planning);
+  }
+  .mk-story-step:nth-of-type(3), &[data-story-step='2'] .mk-story-stage {
+    --mk-coral: var(--story-files);
+  }
+  .mk-story-stage, .mk-story-mobile-visual {
+    background: radial-gradient(ellipse at 50% 24%, color-mix(in srgb, var(--mk-coral) 23%, transparent), transparent 68%),
+      linear-gradient(150deg, var(--mk-card), var(--mk-soft) 80%);
+  }
+  .mk-story-steps::after {
+    background: linear-gradient(var(--story-voice), var(--story-planning) 53%, var(--story-files));
+    background-size: 100% calc(100% / max(.001, var(--story-progress)));
+  }
+  .mk-story-mio {
+    background: radial-gradient(ellipse at top, #176771, #15364b 80%);
+    border-color: #4fa6b0;
+  }
+  .mk-story-request {
+    background: #14444f;
+    color: #e7fffb;
+    border-color: #337987;
+    border-inline-start: 3px solid var(--story-voice);
+  }
+  .mk-story-wave i {
+    background: linear-gradient(#acfff0, var(--story-voice) 52%, #399ce9);
+  }
+  .mk-story-appointment {
+    background: #1c3e68;
+    border-color: #426d99;
+    border-inline-start-color: var(--story-planning);
+  }
+  .mk-story-document-icon { background: #1b4848; }
+  @media (max-width: 900px), (max-height: 600px), (prefers-reduced-motion: reduce) {
+    .mk-story-step h3 { color: var(--mk-coral); }
+  }
+}
+
+.dark .mk-color-story .mk-scroll-story .mk-story-appointment small { color:var(--tymio-ink); }

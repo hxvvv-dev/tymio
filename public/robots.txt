@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /decouvrir
+Allow: /installer
+Allow: /confidentialite
+Disallow: /api/
+Disallow: /?invite=

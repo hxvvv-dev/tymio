@@ -1,0 +1,98 @@
+/* Adapted from Jakub Antalík's free Transitions.dev examples (transitions-dev 0.3.0):
+   icon-swap, number-pop-in, checkbox-check, success-check and learn-more-hover. */
+.theme-toggle :is(.theme-sun, .theme-moon), .ui-dictation > svg {
+  grid-area: 1 / 1;
+  pointer-events: none;
+}
+.ui-dictation { display: inline-grid; place-items: center; }
+.ui-dictation[data-active="false"] > svg:last-child,
+.ui-dictation[data-active="true"] > svg:first-child,
+html:not(.dark) .theme-toggle .theme-sun,
+.dark .theme-toggle .theme-moon {
+  opacity: 0;
+  scale: .35;
+  rotate: -35deg;
+}
+
+.ui-number > i {
+  display: inline-block;
+  font: inherit;
+}
+
+.ui-tick path { stroke-dasharray: 1; }
+.task-check[aria-pressed="false"] .ui-tick path,
+.day-check input:not(:checked) + .ui-tick path {
+  stroke-dashoffset: 1;
+  opacity: 0;
+}
+
+.voice-stage .quote, .business-mio-composer { position: relative; }
+.mio-beam {
+  z-index: 1;
+  --beam-stroke-opacity: 2;
+  --beam-inner-opacity: 1.4;
+  --beam-bloom-opacity: 1.6;
+  transition: box-shadow 380ms ease-out;
+}
+.mio-beam[data-active] {
+  box-shadow: 0 0 0 1px #379bff80, 0 0 18px #1387ff38;
+  transition-duration: 180ms;
+}
+.dark .mio-beam[data-active], .voice-stage .mio-beam[data-active] {
+  box-shadow: 0 0 0 1px #32cdff70, 0 0 22px #087eff52, inset 0 0 14px #21bbff14;
+}
+
+.ui-shaft { stroke-dasharray: 9; stroke-dashoffset: 9; opacity: 0; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .ui-more, .ui-more path {
+    transform-origin: 11px 8px;
+    transition: transform 320ms cubic-bezier(.22,1,.36,1), stroke-dashoffset 260ms ease, opacity 160ms ease;
+  }
+  :is(a, button):hover > .ui-more { transform: translateX(3px); }
+  :is(a, button):hover > .ui-more .ui-shaft { opacity: 1; stroke-dashoffset: 0; }
+  :is(a, button):hover > .ui-more .ui-top { transform: rotate(8deg); }
+  :is(a, button):hover > .ui-more .ui-bottom { transform: rotate(-8deg); }
+}
+
+.ui-price { white-space: nowrap; }
+
+@keyframes ui-price-pop {
+  from { transform: translateY(8px); opacity: 0; filter: blur(2px); }
+  to { transform: translateY(0); opacity: 1; filter: blur(0); }
+}
+
+@keyframes ui-digit-pop {
+  from { opacity: 0; transform: translateY(.22em); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes ui-success-in {
+  from { opacity: 0; transform: translateY(3px) rotate(-16deg) scale(.8); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes ui-success-draw {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .theme-toggle :is(.theme-sun, .theme-moon), .ui-dictation > svg {
+    transition: opacity 180ms ease, scale 250ms ease-in-out, rotate 250ms ease-in-out;
+  }
+  .ui-number:not(.ui-price) > i { animation: ui-digit-pop 335ms cubic-bezier(.34,1.45,.64,1) backwards; }
+  .ui-price { --digit-stagger: 70ms; }
+  .ui-price:where([data-price-visible]) > i {
+    animation: ui-price-pop 500ms cubic-bezier(.34,1.45,.64,1) backwards;
+  }
+  .ui-number > i[data-stagger="1"] { animation-delay: var(--digit-stagger, 32ms); }
+  .ui-number > i[data-stagger="2"] { animation-delay: calc(2 * var(--digit-stagger, 32ms)); }
+  .day-check input { transition: background-color 150ms ease, border-color 150ms ease; }
+  .ui-tick:not(.ui-success) path {
+    transition: stroke-dashoffset 140ms ease-in, opacity 140ms ease-in;
+  }
+  .task-check[aria-pressed="true"] .ui-tick path,
+  .day-check input:checked + .ui-tick path {
+    transition: stroke-dashoffset 340ms cubic-bezier(.22,1,.36,1) 45ms, opacity 80ms ease 45ms;
+  }
+  .ui-success { animation: ui-success-in 360ms cubic-bezier(.34,1.35,.64,1) backwards; }
+  .ui-success path { animation: ui-success-draw 380ms cubic-bezier(.22,1,.36,1) 65ms backwards; }
+}

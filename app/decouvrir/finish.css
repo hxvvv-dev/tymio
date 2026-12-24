@@ -1,0 +1,112 @@
+/* Final interaction details stay inside the product story. */
+.mk-product-story :is(h1,h2,h3){text-wrap:balance}
+.mk-product-story :is(.mk-lead,.mk-section-head>p,.mk-guided-heading>p){text-wrap:pretty}
+.mk-product-story :is(.mk-hero-copy,.mk-pricing-heading>div){min-width:0}
+.mk-product-story :is(.mk-price,.mk-price-caption,.enterprise-total){font-variant-numeric:tabular-nums}
+
+.mk-product-story .mk-nav nav a{position:relative}
+.mk-product-story .mk-nav nav a:after{
+ content:'';position:absolute;inset:auto 0 5px;height:2px;border-radius:2px;
+ background:var(--story-accent);scale:0 1;transform-origin:left center;
+ transition:scale .2s ease-out;
+}
+.mk-product-story .mk-nav nav a:is(:hover,:focus-visible):after{scale:1 1}
+.mk-product-story :is(.mk-login,.mk-footer nav a,.mk-final-login,.mk-hero-bottom>a){min-height:44px;display:inline-flex;align-items:center}
+.mk-product-story :is(.mk-footer nav a,.mk-login,.mk-final-login){transition:color .18s ease,text-decoration-color .18s ease;text-decoration:underline;text-decoration-color:transparent;text-underline-offset:5px}
+.mk-product-story :is(.mk-footer nav a,.mk-login,.mk-final-login):hover{text-decoration-color:currentColor}
+.mk-product-story .mk-motion-toggle{min-width:44px;min-height:44px;justify-content:center}
+.mk-product-story .mk-nav .theme-toggle{width:44px;height:44px;min-width:44px}
+.mk-product-story :is(.mk-guided-mobile-nav button,.mk-billing-toggle button){transition:background .2s ease,color .2s ease,box-shadow .2s ease}
+.mk-product-story :is(.mk-button,.mk-text-link,.mk-final-login){touch-action:manipulation}
+
+
+/* Disclosure content can close smoothly where native sizing transitions exist.
+   Other browsers keep the normal, fully accessible details behaviour. */
+.mk-product-story .mk-faq details{transition:background .2s ease,box-shadow .2s ease}
+.mk-product-story .mk-faq summary{min-height:64px;line-height:1.6;border-radius:12px}
+.mk-product-story .mk-faq summary:focus-visible{outline-offset:3px}
+.mk-product-story .mk-faq summary svg{transition:transform .24s cubic-bezier(.2,.75,.25,1),color .2s ease}
+.mk-product-story .mk-faq summary:hover svg{color:var(--story-accent)}
+.mk-product-story .mk-faq details>p{margin-right:0}
+@supports (interpolate-size:allow-keywords) and selector(details::details-content){
+ .mk-product-story .mk-faq details{interpolate-size:allow-keywords}
+ .mk-product-story .mk-faq details::details-content{
+  block-size:0;overflow:clip;opacity:0;
+  transition:block-size .28s cubic-bezier(.2,.75,.25,1),opacity .18s ease,content-visibility .28s allow-discrete;
+ }
+ .mk-product-story .mk-faq details[open]::details-content{block-size:auto;opacity:1}
+ .mk-product-story .mk-faq details[open]>p{animation:none}
+}
+
+@media (min-width:801px) and (max-width:1000px){
+ .mk-product-story .mk-nav{height:auto;min-height:92px;flex-wrap:wrap;gap:0 20px;padding-block:12px 4px}
+ .mk-product-story .mk-nav nav{order:3;justify-content:center;width:100%;gap:30px}
+ .mk-product-story .mk-nav nav a{font-size:12px}
+}
+@media (max-width:600px){
+ .mk-product-story .mk-hero-foot{flex-wrap:wrap;gap:8px 14px}
+ .mk-product-story .mk-hero-bottom{align-items:center}
+ .mk-product-story .mk-footer nav{gap:0 20px}
+ .mk-product-story .mk-footer nav a{font-size:12px}
+}
+@media (max-width:360px){
+ .mk-product-story .mk-color-hero h1{font-size:39px;letter-spacing:-1.8px}
+ .mk-product-story .mk-nav>div{gap:5px}
+ .mk-product-story .mk-nav{padding-inline:16px}
+}
+@media (hover:none){
+ .mk-product-story .mk-button:hover{transform:none}
+ .mk-product-story .mk-button:hover svg,.mk-product-story .mk-text-link:hover svg{transform:none}
+ .mk-product-story .mk-nav nav a:after{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+ .mk-product-story .mk-faq details::details-content{transition:none}
+ .mk-product-story .mk-nav nav a:after{transition:none}
+}
+.mk-product-story[data-user-motion=paused] .mk-faq details::details-content{transition:none}
+
+@media (max-width:800px) {
+ .mk-product-story .mk-nav {
+  height:auto;
+  min-height:72px;
+  flex-wrap:wrap;
+  gap:0 10px;
+  padding-block:9px 8px;
+ }
+ .mk-product-story .mk-nav nav {
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  order:3;
+  flex-basis:100%;
+  gap:4px;
+  border-top:1px solid var(--mk-line);
+  margin-top:7px;
+  padding-top:4px;
+ }
+ .mk-product-story .mk-nav nav a {
+  justify-content:center;
+  min-width:0;
+  padding-inline:3px;
+  text-align:center;
+  line-height:1.2;
+  font-size:clamp(11px,2.8vw,13px);
+ }
+}
+
+.mk-product-story .mk-color-hero :is(.mk-account-note,.mk-hero-foot,.mk-for-who),
+.mk-product-story .mk-hero-bottom, .mk-product-story .mk-motion-toggle {
+  font-size:var(--ui-caption);
+  line-height:1.55;
+}
+.mk-product-story .mk-color-hero .mk-lead { line-height:1.6; }
+.mk-product-story .mk-story-appointment small { color:var(--tymio-muted); }
+.mk-product-story :is(.mk-nav,.mk-hero-actions) .mk-button-primary {
+  background:var(--tymio-button);
+  border-radius:var(--ui-radius-control);
+  box-shadow:none;
+  transition:var(--ui-feedback);
+}
+.mk-product-story :is(.mk-nav,.mk-hero-actions) .mk-button-primary:hover {
+  background:var(--tymio-button-hover);
+  transform:none;
+}

@@ -1,0 +1,9 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {allowedPushEndpoint,dueReminders,reminderKey} from '../work/notification-tests/notification-domain.mjs';
+const now=Date.parse('2026-10-04T12:00:00Z');
+const item={id:'event',calendarId:'personal-a',version:1,kind:'event',title:'Privé',category:'personnel',start:'2026-10-04T12:15:00Z',end:'2026-10-04T13:00:00Z',due:null,duration:45,priority:'normal',status:'todo',location:'',notes:'',reminder:15,repeat:'none',repeatUntil:null,timezone:'Europe/Paris',flexible:false,participants:[]};
+test('refuse push SSRF et accepte services navigateur',()=>{for(const bad of ['https://localhost/x','http://fcm.googleapis.com','https://fcm.googleapis.com.evil.test','https://foo@fcm.googleapis.com/x','https://fcm.googleapis.com:8443/x','https://127.0.0.1/x'])assert.equal(allowedPushEndpoint(bad),false);for(const good of ['https://fcm.googleapis.com/fcm/send/abc','https://web.push.apple.com/a','https://updates.push.services.mozilla.com/wpush/v2/a'])assert.equal(allowedPushEndpoint(good),true);});
+test('rappels à échéance seulement, pas terminés/désactivés',()=>{assert.equal(dueReminders([item],now).length,1);assert.equal(dueReminders([item],now-1).length,0);assert.equal(dueReminders([item],now+16*60000).length,0);assert.equal(dueReminders([{...item,status:'done'}],now).length,0);assert.equal(dueReminders([{...item,reminder:-1}],now).length,0);});
+test('clés isolent compte, occurrence et canal',()=>{const key=reminderKey('a',item,'push:1');assert.notEqual(key,reminderKey('b',item,'push:1'));assert.notEqual(key,reminderKey('a',item,'email'));assert.notEqual(key,reminderKey('a',{...item,start:'2026-10-05T12:15:00Z'},'push:1'));assert.equal(key,reminderKey('a',item,'push:1'));});
+test('rappel tâche à 9h dans son fuseau',()=>{const due=Date.parse('2026-10-04T06:45:00Z');assert.equal(dueReminders([{...item,kind:'task',start:null,end:null,due:'2026-10-04'}],due).length,1);});

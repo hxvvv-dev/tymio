@@ -1,0 +1,50 @@
+/* A shared glass shell with quiet, stable surfaces beneath the business data. */
+.dark .biz-app { background: var(--glass-canvas); }
+.dark .biz-app .biz-main { background: transparent; }
+.dark .biz-app .biz-sidebar,
+.dark .biz-app .biz-topbar {
+  background: var(--glass-sheen), var(--glass-surface);
+  border-color: var(--glass-border);
+  box-shadow: inset 0 1px 0 var(--glass-highlight);
+  -webkit-backdrop-filter: var(--glass-filter);
+  backdrop-filter: var(--glass-filter);
+}
+.dark .biz-app :is(.biz-metric,.biz-card) {
+  background: var(--glass-sheen), var(--glass-surface);
+  border-color: var(--glass-border);
+  box-shadow: var(--glass-shadow);
+}
+.dark .biz-app .biz-metric.is-warning {
+  background: linear-gradient(125deg, rgb(233 196 142 / 9%), transparent 75%), var(--glass-surface);
+}
+.dark .biz-app .biz-company-switch {
+  background: var(--glass-inset);
+  border-color: var(--glass-border);
+  box-shadow: inset 0 1px 0 rgb(232 248 255 / 8%);
+}
+.dark .biz-app .biz-nav button[aria-current=page] {
+  background: var(--glass-selection);
+  border-color: var(--glass-border);
+  color: var(--tymio-ink);
+  box-shadow: inset 0 1px 0 rgb(232 248 255 / 17%);
+}
+.dark .biz-app .biz-mio-summary {
+  background: radial-gradient(ellipse at 100% 0, var(--glass-tint), transparent 65%),
+    var(--glass-sheen), var(--glass-surface);
+}
+.dark .biz-app .biz-btn.is-primary {
+  background: var(--glass-button);
+  color: var(--tymio-button-ink);
+  border-color: var(--tymio-button-hover);
+  box-shadow: inset 0 1px 0 var(--glass-highlight), 0 5px 16px var(--tymio-glow);
+}
+.dark .biz-app .biz-toolbar { background: transparent; }
+.dark .biz-app .biz-card-foot { background: var(--glass-inset); }
+.dark :is(.biz-dialog,.biz-company-menu) {
+  background: var(--glass-sheen), var(--tymio-surface);
+  border-color: var(--glass-border);
+  box-shadow: var(--glass-shadow);
+}
+@media (max-width: 700px) {
+  .dark .biz-app .biz-topbar { -webkit-backdrop-filter: none; backdrop-filter: none; }
+}

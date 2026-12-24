@@ -1,0 +1,49 @@
+/* The outer SVG leans; the avatar owns its breathing, face and expressions. */
+.mio-companion{
+ --mio-look-x:0px;
+ --mio-look-y:0px;
+ --mio-lean:0deg;
+ display:inline-block;
+ width:96px;
+ height:116px;
+ flex:0 0 auto;
+ vertical-align:middle;
+ line-height:0;
+}
+.mio-companion>.mio-avatar{
+ display:block;
+ width:100%;
+ height:100%;
+ rotate:var(--mio-lean,0deg);
+ transform-origin:50% 85%;
+ transition:rotate .45s cubic-bezier(.2,.7,.2,1),filter .3s ease;
+}
+
+/* Disabled motion always settles visibly at rest, never mid-blink or mid-greeting. */
+.mio-companion[data-awake="false"],
+[data-user-motion="paused"] .mio-companion,
+html[data-motion-paused="true"] .mio-companion{
+ --mio-look-x:0px!important;
+ --mio-look-y:0px!important;
+ --mio-lean:0deg!important;
+}
+.mio-companion[data-awake="false"] *,
+[data-user-motion="paused"] .mio-companion *,
+html[data-motion-paused="true"] .mio-companion *{
+ animation:none!important;
+ transition:none!important;
+}
+.mio-companion[data-awake="false"] .mio-avatar,
+[data-user-motion="paused"] .mio-companion .mio-avatar,
+html[data-motion-paused="true"] .mio-companion .mio-avatar{
+ rotate:none!important;
+}
+@media(prefers-reduced-motion:reduce){
+ .mio-companion{
+  --mio-look-x:0px!important;
+  --mio-look-y:0px!important;
+  --mio-lean:0deg!important;
+ }
+ .mio-companion *{animation:none!important;transition:none!important}
+ .mio-companion>.mio-avatar{rotate:none!important}
+}

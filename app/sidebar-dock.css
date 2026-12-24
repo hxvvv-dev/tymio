@@ -1,0 +1,127 @@
+/* A floating navigation dock. Its colours inherit Tymio's existing themes. */
+.tempo-sidebar.tymio-dock {
+  padding: 12px 8px 12px 12px;
+  border: 0;
+  transition: width var(--ui-enter) var(--ui-ease);
+}
+/* Both panels frame the same canvas when the sidebar is pinned. */
+@media (min-width:768px) {
+ .tempo-shell .workspace-header .topbar,
+ .tempo-sidebar.tymio-dock [data-slot=sidebar-inner] {
+  border: 1px solid var(--tymio-nav-line);
+  border-radius: var(--ui-section);
+  background: linear-gradient(150deg,var(--tymio-surface),var(--tymio-nav-bg));
+  box-shadow: var(--tymio-shadow);
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
+ }
+ .dark .tempo-shell .workspace-header .topbar,
+ .dark .tempo-sidebar.tymio-dock [data-slot=sidebar-inner] {
+  background: var(--glass-sheen), var(--glass-surface);
+  border-color: var(--glass-border);
+  box-shadow: inset 0 1px 0 var(--glass-highlight),0 12px 36px #000b1d30;
+ }
+}
+.tempo-sidebar.tymio-dock [data-slot=sidebar-inner] { overflow:hidden; }
+.tempo-shell > [data-slot=sidebar] > [data-slot=sidebar-gap] { transition: width var(--ui-enter) var(--ui-ease); }
+.tymio-dock .dock-heading { display:flex; align-items:center; justify-content:space-between; min-height:40px; gap:8px; }
+.tymio-dock .dock-heading .brand { min-width:0; font-size:1.75rem; gap:8px; }
+.tymio-dock .dock-heading .brand img { width:27px; height:32px; margin:0; }
+.dock-toggle { display:grid; place-items:center; flex:0 0 36px; width:36px; height:36px; border-radius:50%; border:1px solid var(--tymio-nav-line); background:var(--tymio-nav-hover); color:var(--tymio-nav-accent); cursor:pointer; box-shadow:inset 0 1px 0 #ffffff20; }
+.dock-toggle:hover { background:var(--tymio-nav-active); }
+.dock-toggle svg { transition:transform var(--ui-enter) var(--ui-ease); }
+.dock-toggle .is-reversed { transform:rotate(180deg); }
+.tempo-sidebar.tymio-dock [data-slot=sidebar-header] { padding:12px; gap:12px; }
+.tempo-sidebar.tymio-dock [data-slot=sidebar-content] { padding:0 12px 12px; gap:4px; }
+.tempo-sidebar.tymio-dock [data-slot=sidebar-footer] { padding:8px 12px 12px; margin:0; gap:4px; border-top:1px solid var(--tymio-nav-line); }
+.tymio-dock .dock-mio { display:flex; align-items:center; gap:8px; width:100%; min-height:48px; padding:4px 8px; border:1px solid var(--tymio-nav-line); border-radius:12px; color:var(--tymio-ink); background:linear-gradient(120deg,var(--tymio-nav-active),var(--tymio-nav-bg)); text-align:left; cursor:pointer; }
+.tymio-dock .dock-mio-orb { display:grid; place-items:center; flex:0 0 38px; width:38px; height:40px; border-radius:14px; background:radial-gradient(circle,#63aee72b,transparent 75%); }
+.tymio-dock .dock-mio-orb img { width:30px; height:34px; object-fit:contain; }
+.tymio-dock .dock-mio strong { display:block; font-size:.875rem; font-weight:600; }
+.tymio-dock .dock-mio-arrow { margin-left:auto; color:var(--tymio-nav-accent); flex-shrink:0; }
+.tymio-dock .dock-label { white-space:nowrap; }
+.tempo-sidebar.tymio-dock .workspace-switcher { border-radius:13px; }
+.tempo-sidebar.tymio-dock .workspace-switcher a { border-radius:9px; }
+.tempo-sidebar.tymio-dock [data-slot=sidebar-content] > .workspace-create { min-height:var(--ui-control); margin:0 0 var(--ui-gap); border-radius:var(--ui-radius-control); flex-shrink:0; gap:8px; }
+.tempo-sidebar.tymio-dock :is(.nav-section-label,.calendar-filters summary) {
+  font-size:.75rem;
+  font-weight:600;
+  color:var(--tymio-nav-muted);
+  letter-spacing:normal;
+  text-transform:none;
+}
+.tempo-sidebar.tymio-dock .nav-section-label { min-height:20px; margin:4px 12px 0; padding:0; }
+.tempo-sidebar.tymio-dock [data-slot=sidebar-menu] { gap:4px; }
+.tempo-sidebar.tymio-dock .nav-item { width:100%; min-height:36px; height:36px; gap:12px; padding:8px 12px; border-radius:10px; font-size:.875rem; font-weight:500; position:relative; transition:background 170ms,color 170ms,box-shadow 170ms; }
+.tempo-sidebar.tymio-dock .nav-item svg { flex-shrink:0; width:18px; height:18px; }
+.tempo-sidebar.tymio-dock .nav-item[data-active=true] { background:var(--tymio-nav-active); box-shadow:inset 0 1px 0 #ffffff40,0 3px 8px #0b32630a; color:var(--tymio-nav-accent); }
+.dark .tempo-sidebar.tymio-dock .nav-item[data-active=true] { background:var(--glass-selection); box-shadow:inset 0 1px 0 #d9f3ff26,0 3px 10px #020b1a14; color:var(--tymio-nav-accent); }
+.tempo-sidebar.tymio-dock .nav-count { margin-left:auto; min-width:20px; padding:2px 6px; line-height:16px; font-size:.75rem; text-align:center; font-variant-numeric:tabular-nums; border-radius:6px; }
+.tymio-dock .dock-expanded-content { min-width:0; }
+.tempo-sidebar.tymio-dock .calendar-filters { margin-top:12px; padding:12px 0 0; }
+.tempo-sidebar.tymio-dock .calendar-filters summary { min-height:32px; padding-inline:12px; }
+.tempo-sidebar.tymio-dock .calendar-filters > div { padding-top:4px; }
+.tempo-sidebar.tymio-dock .calendar-label { font-size:.8125rem; padding-inline:12px; }
+.tempo-sidebar.tymio-dock .profile { display:flex; align-items:center; gap:10px; width:100%; min-height:48px; margin:4px 0 0; padding:8px 4px 0; font-size:.8125rem; text-decoration:none; }
+.tempo-sidebar.tymio-dock .profile .avatar { display:grid; place-items:center; flex:0 0 34px; width:34px; height:34px; border-radius:50%; font-size:.8rem; }
+.tymio-dock .profile .dock-label:not(svg) { overflow:hidden; text-overflow:ellipsis; }
+.tempo-sidebar.tymio-dock .profile small { margin-top:2px; font-size:.75rem; }
+.tymio-dock .dock-profile-arrow { margin-left:auto; flex-shrink:0; }
+.tymio-dock :is(button,a,summary):focus-visible,.dock-toggle:focus-visible { outline:2px solid var(--tymio-nav-accent); outline-offset:3px; }
+.dock-tooltip { font-size:.75rem; font-weight:550; border-radius:9px; padding:8px 12px; }
+@media (min-width:768px) {
+ .tempo-shell > [data-slot=sidebar][data-collapsible=icon] > :is([data-slot=sidebar-gap],[data-slot=sidebar-container]) { width:88px; }
+ .tempo-sidebar.tymio-dock[data-compact=true] [data-slot=sidebar-inner] { border-radius:25px; }
+ .tempo-sidebar.tymio-dock[data-compact=true] :is([data-slot=sidebar-header],[data-slot=sidebar-content],[data-slot=sidebar-footer]) { padding-inline:10px; }
+ .tymio-dock[data-compact=true] .dock-heading { justify-content:center; }
+ .tymio-dock[data-compact=true] .dock-heading .brand,
+ .tymio-dock[data-compact=true] .dock-label,
+ .tymio-dock[data-compact=true] .dock-expanded-content,
+ .tempo-sidebar.tymio-dock[data-compact=true] .workspace-switcher .dock-personal-space { display:none; }
+ .tempo-sidebar.tymio-dock[data-compact=true] .workspace-switcher { background:transparent; border:0; padding:0; box-shadow:none; }
+ .tempo-sidebar.tymio-dock[data-compact=true] .workspace-switcher a { min-height:44px; flex:0 0 44px; width:44px; }
+ .tempo-sidebar.tymio-dock[data-compact=true] .workspace-switcher a svg { width:18px; height:18px; }
+ .tymio-dock[data-compact=true] .dock-mio { padding:0; width:44px; min-height:48px; justify-content:center; border-radius:17px; }
+ .tempo-sidebar.tymio-dock[data-compact=true] [data-slot=sidebar-content] { overflow-y:auto; overflow-x:hidden; }
+ .tempo-sidebar.tymio-dock[data-compact=true] .workspace-create,
+ .tempo-sidebar.tymio-dock[data-compact=true] .nav-item { display:flex; width:44px!important; height:44px!important; min-height:44px; padding:0!important; justify-content:center; gap:0; }
+ .tempo-sidebar.tymio-dock[data-compact=true] .nav-section-label { height:1px; min-height:1px; background:var(--tymio-nav-line); margin:4px 8px 8px; }
+ .tempo-sidebar.tymio-dock[data-compact=true] .nav-count { position:absolute; top:0; right:0; margin-right:0; min-width:16px; padding:0 4px; font-size:.6875rem; background:var(--tymio-nav-active); border:1px solid var(--tymio-nav-line); }
+ .tempo-sidebar.tymio-dock[data-compact=true] .profile { justify-content:center; padding-top:10px; }
+ .tempo-sidebar.tymio-dock[data-compact=true] .dock-toggle { width:36px; flex-basis:36px; }
+}
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+ .tymio-dock :is(.nav-item,.workspace-switcher a,.workspace-create) svg { transition:transform 180ms ease; }
+ .tymio-dock :is(.nav-item,.workspace-switcher a,.workspace-create):hover svg { transform:scale(1.05); }
+ .tymio-dock .dock-mio-orb img { transition:transform 200ms ease; }
+ .tymio-dock .dock-mio:hover .dock-mio-orb img { transform:translateY(-2px); }
+}
+@media (max-width:767px) {
+ .tempo-sidebar.tymio-dock[data-mobile=true] { padding:0; top:8px; bottom:8px; left:8px; height:calc(100dvh - 16px); max-width:calc(100vw - 32px); border:1px solid var(--tymio-nav-line); border-radius:24px; overflow:hidden; }
+ .tempo-sidebar.tymio-dock :is(.nav-item,.calendar-filters summary,.calendar-label) { height:44px; min-height:44px; }
+}
+@media (prefers-reduced-motion:reduce) {
+ .tempo-sidebar.tymio-dock,.tempo-shell > [data-slot=sidebar] > [data-slot=sidebar-gap],.dock-toggle svg,.tempo-sidebar.tymio-dock .nav-item { transition:none; }
+}
+@media (prefers-reduced-transparency:reduce),(forced-colors:active) {
+ .tempo-shell .workspace-header .topbar,
+ .tempo-sidebar.tymio-dock [data-slot=sidebar-inner] { background:var(--tymio-nav-bg); -webkit-backdrop-filter:none; backdrop-filter:none; }
+}
+
+/* The mascot shares the assistant's original bottom-right anchor. */
+.mio-mascot-only .mio-launcher { display:block; }
+.mio-mascot-only .mio-companion { display:block; width:100%; height:100%; }
+.mio-mascot-only .mio-tooltip { max-width:calc(100vw - 48px); white-space:normal; width:max-content; }
+@media (max-width:767px) {
+  /* Align the Mio button with the tab bar, outside the calendar hit area. */
+  .tempo-shell .mio-mascot-only ~ .workspace .workspace-mobile-nav { padding-inline-end: 60px; }
+  .tempo-shell .mio-dock.mio-mascot-only {
+    right: 20px;
+    bottom: calc(max(10px, env(safe-area-inset-bottom)) + 6px);
+  }
+  .mio-mascot-only .mio-launcher { width:44px; height:52px; }
+}
+@media (min-height:901px) and (max-height:970px) {
+  .tempo-sidebar .workspace-mini-calendar { padding-top:var(--ui-gap); }
+  .tempo-sidebar .workspace-mini-calendar header { margin-bottom:var(--ui-gap); }
+}

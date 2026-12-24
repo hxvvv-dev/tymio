@@ -1,0 +1,211 @@
+/* The day that began on the lake ends on the trail above it. */
+.trail-finale {
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  display:grid;
+  grid-template-columns: minmax(0,1fr) minmax(400px,1fr);
+  align-items:center;
+  width:calc(100% - 32px);
+  max-width:1450px;
+  min-height:clamp(450px,38vw,550px);
+  padding:clamp(36px,4vw,60px) 7%;
+  margin:12px auto 38px;
+  border:1px solid var(--tymio-line);
+  border-radius:var(--ui-radius-dialog);
+  color:var(--tymio-ink);
+  background:var(--tymio-secondary);
+}
+.trail-art {
+  --sky-top:#8fc7f6;
+  --sky-middle:#ffdeb6;
+  --sky-horizon:#fff4d2;
+  --snow:#f2faff;
+  --far:#9bbddd;
+  --middle:#6e9cc6;
+  --ridge:#4277a7;
+  --water:#9edbfc;
+  --trees:#295d8b;
+  --slope:#4076a4;
+  --path:#91badd;
+  --forest:#14375e;
+  z-index:-1;
+  position:absolute;
+  inset:0 0 0 26%;
+  mask-image:linear-gradient(to right,transparent 1%,#0002 14%,#000 45%);
+  pointer-events:none;
+}
+.dark .trail-art {
+  --sky-top:#081326;
+  --sky-middle:#32629b;
+  --sky-horizon:#ffcd9d;
+  --snow:#9fc7ee;
+  --far:#487ab2;
+  --middle:#285387;
+  --ridge:#173963;
+  --water:#568fc2;
+  --trees:#0c2442;
+  --slope:#17375a;
+  --path:#42668c;
+  --forest:#060f20;
+}
+.trail-art svg { width:100%; height:100%; display:block; }
+.trail-stars { opacity:0; }
+.dark .trail-stars { opacity:1; }
+.trail-shooting-star,.trail-lamp { opacity:0; }
+.trail-route { stroke-dasharray:1; stroke-dashoffset:1; }
+.trail-finale:has([data-booked=true]) .trail-lamp { opacity:1; }
+.trail-finale:has([data-booked=true]) .trail-route { stroke-dashoffset:0; }
+.mk-editorial .trail-copy h2 {
+  margin:0;
+  color:var(--tymio-ink);
+  font-size:clamp(52px,5.25vw,80px);
+  line-height:1.04;
+  letter-spacing:-.045em;
+  word-spacing:.035em;
+  font-weight:var(--type-display-weight,750);
+}
+.trail-copy h2 span { color:var(--tymio-accent); }
+.trail-copy p {
+  max-width:35ch;
+  margin:24px 0 30px;
+  color:var(--tymio-ink);
+  font-size:clamp(16px,1.22vw,18px);
+  line-height:1.55;
+  text-wrap:balance;
+}
+.trail-actions { display:flex; flex-wrap:wrap; align-items:center; gap:8px 24px; }
+.mk-editorial .trail-actions .mk-button { padding:13px 18px; font-size:var(--ui-body); }
+.mk-editorial .trail-actions .mk-final-login {
+  color:var(--tymio-accent);
+  margin:0;
+  gap:8px;
+  font-size:var(--ui-body);
+  font-weight:550;
+}
+
+.trail-demo {
+  container:trail / inline-size;
+  align-self:end;
+  justify-self:end;
+  width:100%;
+  max-width:430px;
+  color:var(--tymio-ink);
+  border-radius:var(--ui-radius-dialog);
+  background:color-mix(in srgb,var(--tymio-surface) 94%,transparent);
+  border:1px solid color-mix(in srgb,var(--tymio-accent) 24%,var(--tymio-surface));
+  box-shadow:0 14px 40px -20px #0210239c;
+  backdrop-filter:blur(12px);
+  padding:16px 20px 20px;
+}
+.trail-reply {
+  display:grid;
+  grid-template-columns:50px 1fr auto;
+  align-items:center;
+  gap:12px;
+}
+.trail-reply .mio-companion { display:block; width:100%; height:auto; aspect-ratio:96 / 116; }
+.trail-reply small { display:block; color:var(--tymio-accent); font-size:var(--ui-caption); font-weight:600; }
+.trail-reply strong { display:block; font-size:clamp(15px,4.4cqw,18px); letter-spacing:-.035em; line-height:1.3; }
+.trail-reply button {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  min-height:44px;
+  padding-inline:12px;
+  min-width:110px;
+  cursor:pointer;
+  font-size:var(--ui-label);
+  font-weight:600;
+  color:var(--tymio-accent);
+  border-radius:var(--ui-radius-control);
+  background:var(--tymio-soft);
+}
+.trail-reply button:hover { background:color-mix(in srgb,var(--tymio-soft) 90%,var(--tymio-accent)); }
+.trail-hours {
+  display:flex;
+  gap:12px;
+  align-items:center;
+  font-size:var(--ui-caption);
+  font-variant-numeric:tabular-nums;
+  color:var(--tymio-muted);
+  margin-top:12px;
+}
+.trail-hours div {
+  flex:1;
+  display:grid;
+  place-items:center;
+  background:repeating-linear-gradient(90deg,var(--tymio-line) 0 2px,transparent 2px 6px) center / 100% 10px no-repeat;
+}
+.trail-hours b {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:5px;
+  font-weight:600;
+  border:1px dashed var(--tymio-accent);
+  color:var(--tymio-accent);
+  border-radius:var(--ui-radius-small);
+  background:var(--tymio-soft);
+  min-width:128px;
+  height:34px;
+}
+.trail-demo[data-booked=true] .trail-hours b {
+  background:color-mix(in srgb,var(--tymio-success) 14%,var(--tymio-surface));
+  border:1px solid var(--tymio-success);
+  color:var(--tymio-success);
+}
+.trail-demo[data-booked=true] button { color:var(--tymio-ink); background:var(--tymio-soft); }
+@container trail (max-width:340px) {
+  .trail-reply { grid-template-columns:40px 1fr auto; gap:7px; }
+  .trail-reply button { min-width:0; padding-inline:9px; }
+  .trail-reply button svg { display:none; }
+  .trail-hours { gap:6px; }
+}
+@media (max-width:1050px) {
+  .trail-finale { padding-inline:5%; }
+  .trail-art { left:24%; mask-image:linear-gradient(to right,transparent 4%,#0002 20%,black 42%); }
+  .trail-copy p { max-width:29ch; }
+  .trail-actions { gap:8px 14px; }
+}
+@media (max-width:900px) {
+  .trail-finale {
+    grid-template-columns:1fr;
+    justify-items:center;
+    text-align:center;
+    padding:44px 16px 26px;
+    gap:clamp(216px,63vw - 165px,355px);
+  }
+  .trail-art {
+    inset:auto 0 0;
+    height:clamp(370px,63vw,520px);
+    mask-image:linear-gradient(transparent,#000 21%);
+  }
+  .trail-art svg { width:clamp(674px,115vw,948px); position:relative; left:50%; translate:-56% 0; }
+  .trail-demo { justify-self:center; text-align:left; }
+  .trail-copy p { max-width:36ch; margin:16px auto 20px; }
+  .trail-actions { justify-content:center; }
+}
+@media (max-width:540px) {
+  .trail-finale { width:calc(100% - 20px); padding:32px 12px 14px; margin-bottom:16px; }
+  .mk-editorial .trail-copy h2 { font-size:clamp(38px,10.6vw,52px); }
+  .trail-copy p { font-size:15px; }
+  .mk-editorial .trail-actions :is(.mk-button,.mk-final-login) { font-size:var(--ui-label); }
+  .mk-editorial .trail-actions .mk-button { padding:11px 12px; }
+  .trail-demo { padding:14px; }
+  .trail-reply { min-height:59px; }
+}
+@keyframes trail-light {
+  0% { opacity:0; transform:translate(64px,-24px); }
+  20% { opacity:.9; }
+  100% { opacity:0; transform:translate(-160px,60px); }
+}
+@media (prefers-reduced-motion:no-preference) {
+  [data-user-motion=running] .trail-route { transition:stroke-dashoffset .64s var(--ui-ease); }
+  [data-user-motion=running] .trail-lamp { transition:opacity .42s ease .28s; }
+  [data-user-motion=running] .trail-demo[data-booked=true] .trail-hours b { animation:tymio-confirm var(--ui-confirm) var(--ui-settle); }
+  [data-user-motion=running] .trail-finale:has([data-booked=true]) .trail-shooting-star { animation:trail-light .8s ease-out both; }
+  .trail-reply button { transition:var(--ui-feedback),scale var(--ui-press) var(--ui-ease); }
+  .trail-reply button:active { scale:.96; }
+}

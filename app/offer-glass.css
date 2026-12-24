@@ -1,0 +1,134 @@
+/* Night-only glass material shared by the Pro and Business presentations. */
+.dark .offer-page {
+  --offer-line: var(--glass-border, #b8dbf640);
+  --offer-hero-line: var(--glass-border, #b8dbf640);
+  --offer-hero-muted: #bdd2e5;
+  --offer-stage-line: #b8dbf640;
+  --offer-stage-soft: #bdd2e5;
+  background: var(--glass-canvas, var(--tymio-canvas));
+}
+
+.dark .offer-page .offer-nav {
+  border-bottom: 1px solid #d5eeff15;
+}
+
+.dark .offer-page .offer-hero {
+  background:
+    radial-gradient(ellipse at 91% 13%, #52bfe522, transparent 56%),
+    linear-gradient(125deg, #e1f3ff0d, transparent 38%, #e1f3ff05),
+    var(--glass-surface, #162c45);
+  border-color: var(--glass-border, #b8dbf640);
+  box-shadow: var(--glass-shadow, 0 24px 70px #020b1a3d), inset 0 1px 0 #e8f8ff26;
+  -webkit-backdrop-filter: var(--glass-filter, none);
+  backdrop-filter: var(--glass-filter, none);
+}
+
+.dark .offer-page--business .offer-hero {
+  background:
+    radial-gradient(ellipse at 92% 10%, #75d8ee2e, transparent 60%),
+    linear-gradient(122deg, #e4f7ff0e, transparent 42%, #c4efff09),
+    var(--glass-surface, #162c45);
+}
+
+.dark .offer-page .offer-hero::before { opacity: .14; }
+
+.dark .offer-page .offer-hero::after {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+  inset: 0;
+  border-radius: inherit;
+  border: 1px solid transparent;
+  border-top-color: #e8f8ff3b;
+  border-left-color: #d5eeff1a;
+}
+
+.dark .offer-page--business .offer-buy {
+  background: linear-gradient(145deg, #d6f1ff, #a9d8ed);
+  color: #11324b;
+  border-color: #e3f7ffb8;
+}
+
+.dark .offer-page--business .offer-buy:hover {
+  background: linear-gradient(145deg, #ebfaff, #bfe9f8);
+}
+
+/* Inner panels use a reflection instead of another expensive backdrop blur. */
+.dark .offer-page :is(.offer-benefit, .offer-tour-stage, .offer-tour-inline, .offer-price-card) {
+  background: linear-gradient(135deg, #e1f3ff0d, transparent 42%), var(--glass-surface, #162c45);
+  border-color: var(--glass-border, #b8dbf640);
+  box-shadow: var(--glass-shadow, 0 24px 70px #020b1a3d), inset 0 1px 0 #e8f8ff24;
+}
+
+.dark .offer-page .offer-benefit-art {
+  background: #0e223b;
+}
+
+.dark .offer-page .offer-benefit:hover {
+  border-color: #addcff80;
+  box-shadow: 0 16px 38px #020c204a, inset 0 1px 0 #e8f8ff40;
+}
+
+.dark .offer-page :is(.offer-tour-stage, .offer-tour-inline) {
+  background:
+    radial-gradient(ellipse at 76% 10%, #559ed72b, transparent 65%),
+    linear-gradient(140deg, #e8f8ff0f, transparent 50%),
+    var(--glass-surface, #162c45);
+  -webkit-backdrop-filter: var(--glass-filter, none);
+  backdrop-filter: var(--glass-filter, none);
+}
+
+.dark .offer-page .offer-tour-stage::before { opacity: .15; }
+.dark .offer-page .offer-tour-orbit { border-color: #b7e5ff33; }
+
+.dark .offer-page .offer-tour-links a {
+  background: linear-gradient(135deg, #e8f8ff0c, transparent), var(--glass-surface, #162c45);
+  box-shadow: inset 0 1px 0 #e8f8ff12;
+}
+
+.dark .offer-page .offer-tour-links a[aria-current] {
+  background: #234667;
+  color: #d9efff;
+  border-color: #8bb9e7a3;
+}
+
+.dark .offer-page .offer-price-card {
+  background:
+    radial-gradient(ellipse at 100% 0, #449ee82b, transparent 63%),
+    linear-gradient(130deg, #e8f8ff12, transparent 45%),
+    var(--glass-raised, #1a3551);
+  border-color: #8bb9e780;
+  -webkit-backdrop-filter: var(--glass-filter, none);
+  backdrop-filter: var(--glass-filter, none);
+}
+
+.dark .offer-page--business .offer-price-card {
+  background:
+    radial-gradient(ellipse at 100% 0, #80deec30, transparent 65%),
+    linear-gradient(130deg, #e8f8ff14, transparent 45%),
+    var(--glass-raised, #1a3551);
+  border-color: #b7deef80;
+}
+
+.dark .offer-page .offer-period { background: #0b1c31b3; }
+.dark .offer-page .offer-period a[aria-current] {
+  background: linear-gradient(135deg, #e8f8ff13, transparent), #243e5c;
+  color: #eaf5ff;
+  border-color: #a4cae773;
+  box-shadow: inset 0 1px 0 #e8f8ff29, 0 3px 8px #020c202b;
+}
+
+.dark .offer-page .offer-faq-list {
+  padding-inline: clamp(16px, 2.2vw, 26px);
+  border: 1px solid var(--glass-border, #b8dbf640);
+  border-radius: 22px;
+  background: linear-gradient(135deg, #e8f8ff08, transparent 50%), var(--glass-surface, #162c45);
+  box-shadow: inset 0 1px 0 #e8f8ff20;
+}
+.dark .offer-page .offer-faq-list details:first-child { border-top: 0; }
+.dark .offer-page .offer-faq-list details:last-child { border-bottom: 0; }
+.dark .offer-page .offer-faq-list details[open] summary { color: #b5dfff; }
+
+@media (prefers-reduced-transparency: reduce) {
+  .dark .offer-page .offer-period { background: #102239; }
+}

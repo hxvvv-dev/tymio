@@ -1,0 +1,97 @@
+/* Shared by the personal, professional, group and demonstration calendars.
+   CalendarBoard handles individual data changes separately from period navigation. */
+.calendar-motion-board {
+  --calendar-accent: var(--tymio-accent);
+  --calendar-tint: color-mix(in srgb, var(--calendar-accent) 5%, transparent);
+}
+.calendar-motion-board .day-column[data-calendar-today],
+.calendar-motion-board .month-cell[data-calendar-today] {
+  background-color: var(--calendar-tint);
+  box-shadow: inset 0 2px 0 color-mix(in srgb, var(--calendar-accent) 25%, transparent);
+}
+.calendar-motion-board .week-head .is-today { background: var(--calendar-tint); }
+.calendar-motion-board .hour-slot {
+  transition: background-color var(--ui-fast) ease, box-shadow var(--ui-fast) ease;
+  transform: none;
+}
+.calendar-motion-board .hour-slot::after {
+  content: '';
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  margin-top: -11px;
+  border-radius: 7px;
+  background-color: color-mix(in srgb, var(--calendar-accent) 13%, var(--card));
+  background-image: linear-gradient(var(--calendar-accent), var(--calendar-accent)), linear-gradient(var(--calendar-accent), var(--calendar-accent));
+  background-size: 10px 2px, 2px 10px;
+  background-position: center;
+  background-repeat: no-repeat;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--ui-fast) ease;
+}
+.calendar-motion-board :is(.event-block,.month-event) {
+  transition: box-shadow var(--ui-fast) ease, background-color var(--ui-fast) ease;
+  transform: none;
+}
+.calendar-motion-board :is(.event-block,.month-event,.hour-slot,.day-number):focus-visible {
+  outline: 2px solid var(--calendar-accent);
+  outline-offset: -2px;
+  z-index: 5;
+}
+.calendar-motion-board .hour-slot:focus-visible::after { opacity: 1; }
+.calendar-motion-board span.day-number { display: inline-grid; place-items: center; }
+.calendar-motion-toolbar [role='tab'] {
+  transition: color var(--ui-fast) ease, background-color var(--ui-fast) ease, box-shadow var(--ui-fast) ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .calendar-motion-board :is(.event-block,.month-event):hover {
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--event-color) 45%, transparent),
+      0 5px 16px -6px color-mix(in srgb, var(--event-color) 42%, transparent);
+
+    transform: none;
+  }
+  .calendar-motion-board .hour-slot:hover {
+    background-color: color-mix(in srgb, var(--calendar-accent) 8%, transparent);
+    box-shadow: inset 2px 0 var(--calendar-accent);
+  }
+  .calendar-motion-board .hour-slot:hover::after { opacity: 1; }
+  .calendar-motion-board .month-cell { transition: background-color var(--ui-fast) ease; }
+  .calendar-motion-board .month-cell:hover { background-color: var(--calendar-tint); }
+}
+.calendar-motion-board :is(.month-grid,.week-body) { position:relative; }
+.calendar-departure { position:absolute; pointer-events:none; z-index:2; border-radius:var(--ui-radius-small); opacity:0; }
+.calendar-premium { --period-distance:16px; }
+@media (prefers-reduced-motion: no-preference) {
+  .calendar-premium .calendar-motion-board {
+    --motion-x:calc(var(--period-direction,0) * var(--period-distance));
+    animation:tymio-slide var(--ui-layout) var(--ui-ease);
+  }
+  .calendar-premium .calendar-period > :is(h2,span) {
+    --motion-x:calc(var(--period-direction,0) * 8px);
+    animation:tymio-slide var(--ui-enter) var(--ui-ease);
+  }
+  .calendar-motion-board :is(.event-block,.month-event):active { scale:.985; }
+  .calendar-motion-board :is(.event-block,.month-event) { transition:box-shadow var(--ui-fast) ease,scale var(--ui-press) var(--ui-ease); }
+}
+@media (max-width: 767px) {
+  .calendar-motion-toolbar > [data-slot='tabs-list'] { flex-basis: 100%; }
+}
+@media (max-width: 600px) {
+  .calendar-premium { --period-distance:9px; }
+  .calendar-motion-board .hour-slot::after { right: 4px; width: 18px; height: 18px; margin-top: -9px; }
+}
+/* The marketing preview shares the same calendar, including its pause control. */
+[data-user-motion='paused'] .calendar-motion-board,
+[data-user-motion='paused'] .calendar-motion-board *,
+[data-user-motion='paused'] .calendar-motion-board *::after { animation: none !important; transition: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  .calendar-motion-board,
+  .calendar-motion-board *,
+  .calendar-motion-board *::after,
+  .calendar-motion-toolbar * { animation: none !important; transition: none !important; }
+}

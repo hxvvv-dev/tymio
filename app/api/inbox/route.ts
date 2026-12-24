@@ -1,0 +1,4 @@
+import {guard,db,ApiError} from '@/lib/tempo-server';
+import {supabaseDataEnabled,supabaseCommand} from '@/lib/supabase/data';
+export async function GET(req:Request){return guard(req,async u=>{if(supabaseDataEnabled())return supabaseCommand('inbox_list');const rows=await db().prepare('SELECT id,kind,title,body,calendar_id,item_id,invitation_token,read_at,created_at FROM inbox_notifications WHERE user_id=? ORDER BY created_at DESC LIMIT 100').bind(u.userId).all();return {notifications:rows.results};});}
+export async function POST(req:Request){return guard(req,async u=>{const b=await req.json() as {id?:string};if(typeof b.id!=='string'||b.id.length>200)throw new ApiError(400,'Notification invalide.');if(supabaseDataEnabled())return supabaseCommand('inbox_read',{id:b.id});await db().prepare('UPDATE inbox_notifications SET read_at=? WHERE id=? AND user_id=?').bind(new Date().toISOString(),b.id,u.userId).run();return {ok:true};});}

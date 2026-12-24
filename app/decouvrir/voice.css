@@ -1,0 +1,78 @@
+.voice-stage{width:100%;display:flex;align-items:center;justify-content:center;flex-direction:column;position:relative;padding-bottom:1.55vw}
+.voice-stage .portrait{position:relative;width:93%;aspect-ratio:1.48;display:grid;place-items:center;isolation:isolate}
+canvas.sound{position:absolute;inset:50% auto auto 50%;mask-image:none;transform:translate(-50%,-50%);width:116%;height:auto;pointer-events:none;z-index:-1}
+.voice-stage .mio-companion{display:block;position:relative;line-height:0;border:0;background:transparent;padding:0;width:51.5%;height:auto;aspect-ratio:96/116;touch-action:manipulation;cursor:pointer;outline-offset:3px;border-radius:38%;-webkit-user-select:none;user-select:none;transform:none}
+.voice-stage .mio-companion>.mio-avatar{display:block;width:100%;height:100%;overflow:visible;rotate:var(--mio-lean,0deg);transform-origin:50% 85%;transition:rotate .45s cubic-bezier(.2,.7,.2,1),filter .3s ease;filter:drop-shadow(0 6px 12px #020e2e77)}
+.voice-stage .mio-avatar[data-state=hover]{filter:drop-shadow(0 0 10px #3388ff80)}
+.voice-stage .mio-avatar[data-state=listening],.voice-stage .mio-avatar[data-state=speaking]{filter:drop-shadow(0 0 calc(5px + var(--mio-level)*10px) #15dfff94)}
+.voice-stage .mio-avatar :is(.mio-open-eyes,.mio-dots,.mio-wave,.mio-rays,.mio-mouth){opacity:0}
+.voice-stage .mio-avatar:is([data-state=activating],[data-state=listening],[data-state=thinking]) .mio-eyes{opacity:0}
+.voice-stage .mio-avatar[data-state=activating] .mio-open-eyes,.voice-stage .mio-avatar[data-state=listening] .mio-wave,
+.voice-stage .mio-avatar[data-state=thinking] .mio-dots,.voice-stage .mio-avatar:is([data-state=hover],[data-state=speaking]) :is(.mio-mouth,.mio-rays){opacity:1}
+.voice-stage .quote{display:flex;align-items:center;gap:1em;font-size:clamp(16px,1.3vw,20px);color:#e0f0ff;background:linear-gradient(110deg,#102848,#11223b);border:1px solid #305480;border-radius:.96em;padding:.95em 1.45em;line-height:1.25;box-shadow:0 5px 35px #0e4cab10}
+.voice-stage .quote b{font-weight:500;letter-spacing:-.02em}
+.voice-stage .quote span{height:1.25em;display:inline-flex;align-items:center;gap:.132em}
+.voice-stage .quote i{display:block;width:.153em;border-radius:2px;background:#33e5fc;height:30%}
+.voice-stage .quote i:nth-child(2n){height:62%}.voice-stage .quote i:nth-child(3){height:91%}
+[data-user-motion=paused] .voice-stage *,[data-user-motion=paused] .voice-stage{animation-play-state:paused!important;transition:none!important}
+@media (max-width:939px){
+ 
+ .voice-stage{padding:0}
+ .voice-stage .portrait{width:min(93%,565px);aspect-ratio:1.4}
+ .voice-stage .quote{font-size:clamp(14px,3.8vw,18px);padding:.94em 1.15em;gap:.75em}
+ canvas.sound{width:113%}
+}
+@media (max-width:375px){.voice-stage .quote{font-size:clamp(12px,3.8vw,14px)}}
+@media(prefers-reduced-motion:reduce){
+ .voice-stage *{animation:none!important;transition:none!important}
+ .voice-stage .mio-avatar{rotate:none!important}
+}
+
+.mk-editorial.mk-product-story .voice-track .mk-color-hero {
+ margin:0 auto;width:calc(100% - 32px);max-width:1510px;
+ display:grid;grid-template-columns:1fr 1fr;gap:3%;align-items:center;
+ overflow:hidden;padding:clamp(54px,5vw,84px) 5% 96px;
+ background:var(--tymio-secondary,var(--mk-card));
+}
+.dark .mk-editorial .voice-track .mk-color-hero {background:#080f1c}
+.mk-editorial .voice-track .mk-color-hero h1 {font-size:clamp(40px,5vw,76px);letter-spacing:-.055em;line-height:1.07}
+.mk-editorial .voice-track .mk-lead {max-width:41ch;font-size:clamp(16px,1.35vw,20px)}
+.voice-stage .mio-companion{width:51.5%;height:auto}
+.voice-stage .mio-avatar[data-state=idle] :is(.mio-head,.mio-character){animation:none}
+.voice-stage .quote {max-width:100%;text-align:center}
+.voice-stage .quote span {flex-shrink:0}
+.voice-stage .quote b {text-wrap:balance}
+@media (max-width:940px){
+ .mk-editorial.mk-product-story .voice-track .mk-color-hero {grid-template-columns:minmax(0,1fr);gap:24px;padding:36px 5% 84px;width:calc(100% - 20px)}
+ .mk-editorial .voice-track .mk-color-hero h1{font-size:clamp(30px,9vw,62px)}
+ .mk-editorial .voice-track .mk-color-hero .mk-lead {justify-self:start;max-width:100%;margin-inline:0}
+ .voice-stage .quote{font-size:clamp(14px,3.8vw,18px)}
+}
+@media(prefers-reduced-motion:no-preference){
+ .marketing-page[data-user-motion] .voice-track{display:flow-root}
+ .marketing-page[data-user-motion] .voice-track::after{content:"";display:block;height:clamp(180px,36svh,410px)}
+ .marketing-page[data-user-motion] .voice-track .mk-color-hero{position:sticky;top:var(--pin,0px)}
+}
+.mk-editorial .voice-track .mk-color-hero::before,
+.mk-editorial .voice-track .mk-color-hero::after {display:none}
+.mk-editorial .voice-track .mk-color-hero {min-height:0}
+
+/* Let the opening scene flow into the page instead of sitting inside a card. */
+.mk-editorial.mk-product-story .voice-track .mk-color-hero,
+.dark .mk-editorial.mk-product-story .voice-track .mk-color-hero {
+ width:100%;
+ max-width:none;
+ margin:0;
+ border:0;
+ border-radius:0;
+ box-shadow:none;
+ background:transparent;
+}
+
+@media (min-width:941px) {
+ .mk-editorial.mk-product-story .voice-track .mk-color-hero .mk-hero-copy {
+  align-self:center;
+  margin-block:0;
+ }
+ .voice-stage {padding-bottom:0}
+}

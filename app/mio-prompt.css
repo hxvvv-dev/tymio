@@ -1,0 +1,208 @@
+/* A single surface for voice and text. The thread grows above it. */
+.mio-dock[data-open="true"] .mio-launcher-row { display: none; }
+.mio-prompt {
+  --mio-field: #fff;
+  --mio-control: #f1f6ff;
+  --mio-line: #d7e4f6;
+  --mio-ink: #132d53;
+  --mio-muted: #526884;
+  --mio-accent: #105ce3;
+  --mio-hover: #e3eeff;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: min(492px, calc(100vw - 44px));
+  max-height: calc(100dvh - 44px - env(safe-area-inset-bottom));
+  color: var(--mio-ink);
+  outline: none;
+}
+.dark .mio-prompt {
+  --mio-field: #101c2c;
+  --mio-control: #1b2a3e;
+  --mio-line: #30425a;
+  --mio-ink: #f0f6ff;
+  --mio-muted: #a4b7ce;
+  --mio-accent: #8fcaff;
+  --mio-hover: #233b57;
+}
+.mio-prompt .mio-thread {
+  min-height: 0;
+  width: 100%;
+  max-height: min(46dvh, 430px);
+  margin: 0;
+  background: var(--mio-field);
+  border: 1px solid var(--mio-line);
+  border-radius: 20px;
+  overflow-wrap: anywhere;
+}
+.mio-thread-head {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 12px 8px 16px;
+  border-bottom: 1px solid var(--mio-line);
+}
+.mio-thread-head .mio-avatar { width: 26px; height: 32px; }
+.mio-thread-head strong { flex: 1; font-size: 15px; }
+.mio-thread .mio-conversation { padding: 14px 16px; }
+.mio-thread .message:last-of-type, .mio-thread .message .mio-proposal-status:last-child { margin-bottom: 0; }
+.mio-thread-end { display: block; }
+
+.mio-prompt-rim {
+  --mio-radius: 22px;
+  position: relative;
+  isolation: isolate;
+  flex: none;
+  padding: 1.5px;
+  border-radius: var(--mio-radius);
+  background: var(--rim-edge);
+  box-shadow: 0 12px 42px #041e4c29, 0 2px 6px #041e4c10;
+}
+.dark .mio-prompt-rim { box-shadow: 0 13px 40px #01081799; }
+.mio-prompt-rim:focus-within { background: var(--mio-accent); }
+.mio-prompt[data-listening="true"] .mio-prompt-rim { background: #358bff; }
+.mio-entry {
+  position: relative;
+  isolation: isolate;
+  border-radius: calc(var(--mio-radius) - 1.5px);
+  background: var(--mio-field);
+  padding: 11px 12px 12px;
+}
+.mio-entry-top {
+  display: flex;
+  align-items: flex-start;
+  min-height: 47px;
+  gap: 3px;
+}
+.mio-prompt .mio-entry textarea,
+.mio-prompt .mio-entry textarea:focus {
+  display: block;
+  flex: 1;
+  min-width: 0;
+  field-sizing: content;
+  min-height: 32px;
+  max-height: min(140px, 18dvh);
+  padding: 5px 3px 4px 5px;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  outline: none;
+  box-shadow: none;
+  background: transparent;
+  color: var(--mio-ink);
+  caret-color: var(--mio-accent);
+  font: inherit;
+  font-size: 16px;
+  line-height: 1.4;
+  resize: none;
+  scrollbar-width: thin;
+}
+.mio-entry textarea::placeholder { color: var(--mio-muted); }
+.mio-prompt[data-listening="true"] textarea::placeholder { color: var(--mio-accent); }
+.mio-feedback {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  margin: -4px 5px 11px;
+  color: var(--mio-muted);
+  font-size: 12px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  max-height: 14dvh;
+  overflow-y: auto;
+}
+.mio-feedback svg { margin-top: 2px; color: var(--mio-accent); flex-shrink: 0; }
+.mio-entry-actions { display: flex; align-items: center; gap: 9px; }
+.mio-prompt :is(.mio-round,.mio-pill,.mio-plain) {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 7px;
+  height: 34px;
+  padding: 0;
+  border-radius: 100px;
+  background: var(--mio-control);
+  border: 1px solid var(--mio-line);
+  color: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1;
+  box-shadow: 0 1px 2px #0917350a;
+}
+.mio-prompt .mio-round { width: 34px; }
+.mio-prompt .mio-pill { padding-inline: 12px; }
+.mio-prompt .mio-plain {
+  width: 30px;
+  height: 30px;
+  background: transparent;
+  color: var(--mio-muted);
+  border-color: transparent;
+  box-shadow: none;
+}
+.mio-dictate { margin-left: auto; }
+.mio-prompt .mio-pill[aria-pressed="true"], .mio-prompt .mio-round[aria-expanded="true"] {
+  background: var(--mio-hover);
+  color: var(--mio-accent);
+  border-color: color-mix(in srgb, currentColor 50%, transparent);
+}
+.mio-prompt .mio-submit:enabled { color: white; border-color: #2471fc; background: #1063f4; }
+.mio-prompt .mio-submit:disabled { color: var(--mio-muted); opacity: .64; }
+.mio-prompt button:focus-visible { outline: 2px solid var(--mio-accent); outline-offset: 2px; }
+.mio-shortcuts { display: flex; }
+.mio-choices {
+  position: absolute;
+  z-index: 1;
+  inset: auto auto calc(100% + 10px) 0;
+  display: grid;
+  padding: 5px;
+  max-width: 100%;
+  max-height: max(86px, calc(100dvh - 272px));
+  overflow-y: auto;
+  border: 1px solid var(--mio-line);
+  border-radius: 16px;
+  background: var(--mio-field);
+  box-shadow: 0 10px 36px #010b2336;
+}
+.mio-choices button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 13px;
+  text-align: left;
+  font-size: 14px;
+  border-radius: 11px;
+}
+.mio-choices svg { color: var(--mio-accent); flex: none; }
+@media (hover: hover) {
+  .mio-prompt :is(.mio-pill,.mio-round,.mio-plain):enabled:hover,
+  .mio-choices button:hover { background: var(--mio-hover); }
+  .mio-prompt .mio-submit:enabled:hover { background: #004ed1; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .mio-prompt-rim { transition: background-color .32s ease; }
+  .mio-prompt button { transition: background-color .18s ease, border-color .18s ease, color .18s ease; }
+  .mio-shortcuts svg { transition: rotate .2s ease; }
+  .mio-shortcuts [aria-expanded="true"] svg { rotate: 45deg; }
+  .mio-prompt, .mio-choices { animation: mio-prompt-in .2s ease-out; }
+}
+@keyframes mio-prompt-in { from { opacity: 0; transform: translateY(6px); } }
+@media (max-width: 767px) {
+  .mio-prompt {
+    width: min(492px, calc(100vw - 24px));
+    max-height: calc(100dvh - 100px - env(safe-area-inset-bottom));
+  }
+  .mio-prompt .mio-thread { width: 100%; }
+  .mio-prompt .mio-round, .mio-prompt .mio-pill { height: 40px; }
+  .mio-prompt .mio-round { width: 40px; }
+  .mio-entry-actions { gap: 7px; }
+}
+@media (max-width: 374px) {
+  .mio-entry-actions { gap: 5px; }
+  .mio-entry-actions .mio-pill { padding-inline: 9px; }
+  .mio-entry-actions .mio-pill span:not(.ui-dictation) { display: none; }
+}
+@media (forced-colors: active) {
+  .mio-prompt-rim { outline: 2px solid CanvasText; animation: none; }
+  .mio-prompt-rim:focus-within { outline-color: Highlight; }
+}

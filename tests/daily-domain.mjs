@@ -1,0 +1,8 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {dailySources,nextDay} from '../work/tests/daily-domain.mjs';
+const base={id:'task',calendarId:'personal',version:1,kind:'task',title:'À terminer',category:'personnel',start:null,end:null,due:'2026-10-04',duration:30,priority:'normal',status:'todo',location:'',notes:'',reminder:-1,repeat:'none',repeatUntil:null,timezone:'Europe/Paris',flexible:true,participants:[]};
+test('la journée inclut les retards et exclut tâches terminées et futures',()=>{const entries=dailySources([base,{...base,id:'done',status:'done'},{...base,id:'future',due:'2026-10-06'}],[],'2026-10-05','Europe/Paris');assert.deepEqual(entries.map(x=>x.source_id),['task']);assert.equal(entries[0].rank,0);});
+test('une tâche planifiée apparaît une seule fois',()=>{const entries=dailySources([{...base,start:'2026-10-05T08:00:00Z',end:'2026-10-05T09:00:00Z'}],[],'2026-10-05','Europe/Paris');assert.equal(entries.length,1);});
+test('la journée du changement d’heure inclut sa dernière heure',()=>{const entries=dailySources([{...base,kind:'event',start:'2026-10-25T22:30:00Z',end:'2026-10-25T22:55:00Z'}],[],'2026-10-25','Europe/Paris');assert.equal(entries.length,1);assert.equal(nextDay('2026-12-31'),'2027-01-01');});
+test('seuls les documents réels à traiter sont proposés',()=>{const doc={id:'bill',subject:'Facture',received:'2026-10-05T10:00:00Z',due:null,action:true,done:false};const entries=dailySources([],[doc,{...doc,id:'done',done:true},{...doc,id:'old',received:'2026-09-01T10:00:00Z'}],'2026-10-05','Europe/Paris');assert.deepEqual(entries.map(x=>x.source_id),['bill']);});

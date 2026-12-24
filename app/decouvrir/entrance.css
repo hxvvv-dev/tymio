@@ -1,0 +1,28 @@
+/* A short, ordered first-paint sequence. No media or navigation waits for it. */
+.mk-entry-line{display:block;overflow:clip;padding-block:.08em;margin-block:-.08em}
+.mk-entry-line>span{display:block}
+@media(prefers-reduced-motion:no-preference){
+ .mk-product-story [data-entry] {
+   animation:mk-enter-rise 580ms cubic-bezier(.2,.72,.2,1) both;
+ }
+ .mk-product-story [data-entry=nav] {animation-name:mk-enter-nav;animation-duration:480ms;animation-delay:0ms}
+ .mk-product-story [data-entry=eyebrow] {animation-delay:100ms}
+ .mk-product-story [data-entry=title-first] {animation-delay:180ms;animation-duration:650ms}
+ .mk-product-story [data-entry=title-last] {animation-delay:300ms;animation-duration:650ms}
+ .mk-product-story [data-entry=scene] {animation-name:mk-enter-scene;animation-delay:340ms;animation-duration:780ms}
+ .mk-product-story [data-entry=lead] {animation-delay:460ms}
+ .mk-product-story [data-entry=actions] {animation-delay:570ms}
+ .mk-product-story [data-entry=note] {animation-delay:690ms}
+ .mk-product-story [data-entry=trust] {animation-delay:780ms}
+ .mk-product-story [data-entry=scroll] {animation-delay:900ms}
+}
+@keyframes mk-enter-rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+@keyframes mk-enter-nav{from{opacity:0;transform:translateY(-12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes mk-enter-scene{from{opacity:0;transform:translate(24px,12px) scale(.96)}to{opacity:1;transform:translate(0,0) scale(1)}}
+/* Immediately show the page after navigation, keyboard focus or a restored position. */
+.mk-product-story[data-entry-state=complete] [data-entry],
+.mk-product-story[data-user-motion=paused] [data-entry],
+.mk-product-story [data-entry]:focus-within{animation:none!important}
+@media(prefers-reduced-motion:reduce){
+ .mk-product-story [data-entry]{animation:none!important}
+}

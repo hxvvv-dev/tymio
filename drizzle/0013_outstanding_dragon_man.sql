@@ -1,0 +1,1 @@
+ALTER TABLE `business_ownership_transfers` ADD `resolution_id` text;

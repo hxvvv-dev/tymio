@@ -1,0 +1,50 @@
+.mail-family-panel{margin:20px 0;padding:24px;border:1px solid #a9cef6;border-radius:20px;background:linear-gradient(125deg,#edf6ff,#e1f2ff);color:#183956;animation:family-arrive .3s ease both}
+.dark .mail-family-panel{border-color:var(--glass-border);background:var(--glass-sheen),var(--tymio-surface);color:var(--tymio-ink)}
+.mail-family-heading{display:flex;gap:16px;align-items:center}
+.mail-family-icon{display:grid;place-items:center;flex:none;width:50px;height:50px;border-radius:15px;background:#fff8;color:#2168b3}
+.dark .mail-family-icon{background:var(--tymio-soft);color:var(--tymio-accent)}
+.mail-family-kicker{font-size:9px;letter-spacing:1.5px;font-weight:600;opacity:.75}
+.mail-family-heading h3{font-size:20px;line-height:1.35;letter-spacing:-.5px;margin:6px 0}
+.mail-family-heading p{font-size:13px;line-height:1.6;opacity:.8;margin:0}
+.mail-family-shortcuts{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.mail-family-shortcuts button{display:flex;align-items:center;gap:7px;border:1px solid transparent;border-radius:10px;padding:9px 12px;min-height:42px;font-size:12px;background:#fff8;color:inherit;transition:background .2s,transform .2s}
+.mail-family-shortcuts button[aria-pressed=true]{background:#166de1;color:white;box-shadow:0 3px 9px #085a9a20}
+.dark .mail-family-shortcuts button:not([aria-pressed=true]){background:var(--tymio-soft)}
+.dark .mail-family-shortcuts button[aria-pressed=true]{background:var(--tymio-button);color:var(--tymio-button-ink)}
+.mail-family-private{display:flex;align-items:flex-start;gap:6px;font-size:11px;line-height:1.6;margin:16px 0 0;opacity:.75}
+.mail-family-private svg{flex:none;margin-top:2px}
+.mail-family-badge{display:inline-flex;align-items:center;gap:4px;margin-right:10px;font-size:10px;color:var(--primary)}
+.mio-service-notice,.mio-proposal-status{display:block;font-size:11px;line-height:1.6;color:var(--muted-foreground);padding:10px 12px;border-radius:10px;background:var(--muted);margin:10px 0}
+@keyframes family-arrive{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+@media(max-width:600px){.mail-family-panel{padding:18px}.mail-family-heading{align-items:flex-start;gap:12px}.mail-family-icon{width:40px;height:40px}.mail-family-heading h3{font-size:18px}.mail-family-shortcuts{gap:6px}.mail-family-shortcuts button{padding:8px 10px}.mail-box{flex-wrap:wrap}.mail-box>div{min-width:180px}.mail-toolbar>.btn{font-size:12px}}
+@media(prefers-reduced-motion:reduce){.mail-family-panel,.mail-family-shortcuts button{animation:none;transition:none}}
+
+.mail-rescan-resume{padding:14px;border:1px solid var(--border);border-radius:12px;background:var(--muted);font-size:13px}.mail-rescan-resume small{display:block;opacity:.7;margin-top:6px}
+
+.tempo-sidebar.tymio-dock .nav-item svg.documents-lock {
+ margin-inline-start:auto;
+ width:14px;
+ height:14px;
+ color:var(--tymio-muted);
+}
+.mail-empty.documents-offer {
+ border-style:solid;
+ padding-block:clamp(40px,9vh,96px);
+}
+.documents-offer h2 {
+ font-size:clamp(1.25rem,2vw,1.625rem);
+ line-height:1.25;
+ letter-spacing:-.03em;
+ text-wrap:balance;
+}
+.documents-offer-actions {
+ display:flex;
+ flex-wrap:wrap;
+ justify-content:center;
+ gap:12px;
+ margin-top:8px;
+}
+@media (max-width:540px) {
+ .documents-offer-actions { flex-direction:column; width:min(100%,290px); }
+ .documents-offer-actions .btn { white-space:normal; height:auto; min-height:44px; }
+}
